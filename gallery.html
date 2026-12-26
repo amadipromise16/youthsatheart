@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Photo gallery of Youths at Heart Corporation celebrating Nigerian-American youth, cultural heritage, faith fellowship, creativity, and Dallas community events.">
+  <meta name="description" content="Explore the Youths at Heart Corporation photo gallery celebrating community activities, cultural heritage, faith and arts, and youth events in Dallas–Fort Worth.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#083b1e">
-  <title>Gallery | Youths at Heart Corporation</title>
+  <title>Photo Gallery | Youths at Heart Corporation</title>
+  <link rel="canonical" href="https://amadipromise16.github.io/youthsatheart/gallery.html">
+  <meta property="og:site_name" content="Youths at Heart Corporation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Photo Gallery | Youths at Heart Corporation">
+  <meta property="og:description" content="Scenes of community, Nigerian and African-American heritage, faith, creativity, and youth events.">
+  <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/gallery.html">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/spark-culture.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Photo Gallery | Youths at Heart Corporation">
+  <meta name="twitter:description" content="Explore gallery images across community activities, culture, faith, creativity, and events.">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/spark-culture.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="topbar">
     <div class="wrap">
@@ -23,7 +35,9 @@
         </svg>
         Dallas–Fort Worth, Texas
       </span>
-      <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      <div class="topbar-links">
+        <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      </div>
     </div>
   </div>
 
@@ -47,7 +61,20 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="about.html">About us</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown-trigger" href="about.html">
+            About Us
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html">Our Story &amp; Mission</a>
+            <a href="impact.html">Impact &amp; Goals</a>
+            <a href="safeguarding.html">Child Safeguarding</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <a class="nav-link nav-dropdown-trigger" href="programs.html">
             Programs
@@ -55,17 +82,19 @@
               <path d="M5 7.5L10 12.5L15 7.5"/>
             </svg>
           </a>
-          <div class="nav-dropdown-menu" role="menu">
-            <a href="programs.html" role="menuitem">All Programs</a>
-            <a href="programs.html#culture" role="menuitem">Culture &amp; Heritage</a>
-            <a href="programs.html#faith" role="menuitem">Faith &amp; Reading</a>
-            <a href="programs.html#creativity" role="menuitem">Creativity &amp; Arts</a>
+          <div class="nav-dropdown-menu">
+            <a href="programs.html">All Programs</a>
+            <a href="programs.html#culture">Culture &amp; Heritage</a>
+            <a href="programs.html#faith">Faith &amp; Character</a>
+            <a href="programs.html#creativity">Creativity &amp; Arts</a>
+            <a href="programs.html#register">Register Your Interest</a>
           </div>
         </div>
         <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="book-club.html">Book club</a>
+        <a class="nav-link" href="book-club.html">Book Club</a>
         <a class="nav-link" href="gallery.html" aria-current="page">Gallery</a>
-        <a class="nav-link" href="get-involved.html">Get involved</a>
+        <a class="nav-link" href="get-involved.html">Get Involved</a>
+        <a class="nav-link" href="contact.html">Contact</a>
         <a class="btn-donate" href="donate.html">Donate</a>
       </nav>
 
@@ -89,15 +118,24 @@
         </svg>
       </button>
     </div>
-    <nav class="drawer-links">
+    <nav class="drawer-links" aria-label="Mobile pages">
       <a href="index.html">Home</a>
-      <a href="about.html">About us</a>
+      <a href="about.html">About Us</a>
+      <a href="impact.html">Our Impact</a>
       <a href="programs.html">Programs</a>
       <a href="events.html">Events</a>
-      <a href="book-club.html">Book club</a>
+      <a href="book-club.html">Book Club</a>
       <a href="gallery.html" aria-current="page">Gallery</a>
-      <a href="get-involved.html">Get involved</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
+    <div class="drawer-divider" aria-hidden="true"></div>
+    <div class="drawer-sublinks">
+      <a href="faq.html">FAQ</a>
+      <a href="safeguarding.html">Child Safeguarding</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
     <div class="drawer-cta">
       <a class="btn-donate" href="donate.html">Donate</a>
     </div>
@@ -106,107 +144,118 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Gallery</span>
+        </nav>
         <div class="page-hero-inner" data-reveal="fade">
           <div class="eyebrow">Community gallery</div>
           <h1>Scenes of joy, heritage, and purpose.</h1>
-          <p>Select any photograph to view it up close, or filter moments by category. New event and program photographs can be added directly into this gallery anytime.</p>
+          <p>Select any image to view it larger with keyboard or touch navigation, or filter by theme below. Historical event photography is also linked from our verified archive.</p>
         </div>
       </div>
     </section>
 
     <section class="section section-white">
       <div class="wrap">
+        <div class="notice-box" data-reveal>
+          <strong>Photography &amp; Child Privacy Notice</strong>
+          <p>The curated images below illustrate the themes of Youths at Heart Corporation's website design. Historical event photographs from past gatherings are available in the verified archive linked below. Before publishing identifiable photographs or videos of minors, written parent or legal guardian permission is required in line with our <a href="safeguarding.html" style="text-decoration: underline;">Child Safeguarding</a> standards.</p>
+        </div>
+
         <div class="filter-bar" role="toolbar" aria-label="Filter gallery photos" data-reveal="fade">
-          <button class="filter-btn is-active" type="button" data-filter="all">All photos</button>
-          <button class="filter-btn" type="button" data-filter="community">Community</button>
-          <button class="filter-btn" type="button" data-filter="culture">Culture</button>
-          <button class="filter-btn" type="button" data-filter="faith-arts">Faith &amp; Arts</button>
-          <button class="filter-btn" type="button" data-filter="events">Events</button>
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos</button>
+          <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community Activities</button>
+          <button class="filter-btn" type="button" data-filter="culture" aria-pressed="false">Culture &amp; Heritage</button>
+          <button class="filter-btn" type="button" data-filter="faith-arts" aria-pressed="false">Faith &amp; Arts</button>
+          <button class="filter-btn" type="button" data-filter="events" aria-pressed="false">Youth Events</button>
         </div>
 
         <!--
-          TO ADD NEW PHOTOS LATER:
-          1. Place your new photo inside the /assets folder (e.g., assets/event-2026.jpg).
-          2. Duplicate one <button class="gallery-card" ...> block below and update data-category, src, alt, category label, and caption.
+          TO ADD NEW APPROVED ORGANIZATIONAL PHOTOGRAPHS:
+          1. Save the optimized WebP or JPG image inside /assets (e.g., assets/event-dinner-2026.webp).
+          2. Confirm parent/guardian permission for any identifiable minors.
+          3. Copy one <button class="gallery-card" ...> block below and update data-category, src, alt, category, and caption.
         -->
         <div class="gallery-grid">
           <button class="gallery-card" type="button" data-category="community" data-reveal="media" data-delay="1">
             <div class="gallery-thumb">
-              <img src="assets/hero-home.webp" alt="Nigerian-American youth smiling together in Dallas with the city skyline behind them" loading="lazy">
+              <img src="assets/hero-home.webp" alt="Illustrative scene of Nigerian-American youth smiling together with the Dallas skyline behind them" loading="lazy">
             </div>
             <div class="gallery-caption">
-              <span>Community</span>
-              <strong>Dallas–Fort Worth Youth Fellowship</strong>
+              <span>Community Activities</span>
+              <strong>Dallas–Fort Worth Youth Fellowship (Illustrative)</strong>
             </div>
           </button>
 
           <button class="gallery-card" type="button" data-category="culture" data-reveal="media" data-delay="2">
             <div class="gallery-thumb">
-              <img src="assets/spark-culture.webp" alt="Young women celebrating Nigerian heritage in coral beads and traditional headwraps" loading="lazy">
+              <img src="assets/spark-culture.webp" alt="Illustrative scene of young women celebrating Nigerian cultural attire and coral beads" loading="lazy">
             </div>
             <div class="gallery-caption">
-              <span>Culture</span>
-              <strong>Celebrating Nigerian Heritage</strong>
+              <span>Culture &amp; Heritage</span>
+              <strong>Celebrating Cultural Roots (Illustrative)</strong>
             </div>
           </button>
 
           <button class="gallery-card" type="button" data-category="events" data-reveal="media" data-delay="3">
             <div class="gallery-thumb">
-              <img src="assets/event.webp" alt="Young speaker presenting on stage at a cultural youth showcase" loading="lazy">
+              <img src="assets/event.webp" alt="Illustrative youth cultural showcase featuring a young speaker holding a microphone" loading="lazy">
             </div>
             <div class="gallery-caption">
-              <span>Events</span>
-              <strong>Youth Award Dinner &amp; Stage Showcase</strong>
+              <span>Youth Events</span>
+              <strong>Cultural Showcase &amp; Youth Speaking (Illustrative)</strong>
             </div>
           </button>
 
           <button class="gallery-card" type="button" data-category="faith-arts" data-reveal="media" data-delay="1">
             <div class="gallery-thumb">
-              <img src="assets/spark-faith.webp" alt="Youth gathered in prayer and quiet reflection" loading="lazy">
+              <img src="assets/spark-faith.webp" alt="Illustrative scene of a young man in prayer alongside supportive peers" loading="lazy">
             </div>
             <div class="gallery-caption">
               <span>Faith &amp; Arts</span>
-              <strong>Faith &amp; Character Gathering</strong>
+              <strong>Faith &amp; Character Fellowship (Illustrative)</strong>
             </div>
           </button>
 
           <button class="gallery-card" type="button" data-category="faith-arts" data-reveal="media" data-delay="2">
             <div class="gallery-thumb">
-              <img src="assets/spark-creativity.webp" alt="Young artist painting on a canvas easel during a creative workshop" loading="lazy">
+              <img src="assets/spark-creativity.webp" alt="Illustrative scene of a young artist painting on a canvas easel" loading="lazy">
             </div>
             <div class="gallery-caption">
               <span>Faith &amp; Arts</span>
-              <strong>Creative Studio &amp; Visual Arts</strong>
+              <strong>Creative Studio &amp; Arts (Illustrative)</strong>
             </div>
           </button>
 
           <button class="gallery-card" type="button" data-category="community" data-reveal="media" data-delay="3">
             <div class="gallery-thumb">
-              <img src="assets/hero.webp" alt="Joyful Nigerian-American youth sharing stories outdoors in Dallas" loading="lazy">
+              <img src="assets/hero.webp" alt="Illustrative portrait of joyful Nigerian-American youth gathered outdoors in Dallas" loading="lazy">
             </div>
             <div class="gallery-caption">
-              <span>Community</span>
-              <strong>Outdoor Community Gathering in Dallas</strong>
+              <span>Community Activities</span>
+              <strong>Outdoor Community Gathering (Illustrative)</strong>
             </div>
           </button>
         </div>
 
         <div class="cta-band" style="margin-top: 56px;" data-reveal>
           <div>
-            <div class="eyebrow">Legacy archive</div>
-            <h2>Looking for earlier event photographs?</h2>
-            <p>View additional historical community photographs in our external archive or share photos from a recent gathering.</p>
+            <div class="eyebrow">Verified historical archive</div>
+            <h2>View past event photographs.</h2>
+            <p>Browse historical community event photographs hosted on the Youths at Heart archive, or contact us to contribute approved photographs from recent gatherings.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-leaf" href="https://youthsatheart.org/event-photos/" target="_blank" rel="noopener">Past event archive</a>
-            <a class="btn btn-ghost-light" href="get-involved.html">Share photos with us</a>
+            <a class="btn btn-leaf" href="https://youthsatheart.org/event-photos/" target="_blank" rel="noopener noreferrer">Past Event Photo Archive</a>
+            <a class="btn btn-ghost-light" href="contact.html">Contact Us</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Lightbox Modal -->
+  <!-- Keyboard-Accessible Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" aria-hidden="true">
     <div class="lightbox-frame">
       <img id="lightbox-img" src="" alt="">
@@ -252,26 +301,32 @@
               <span class="brand-sub">Corporation</span>
             </span>
           </a>
-          <p>A Dallas–Fort Worth nonprofit nurturing Nigerian and African-American youth through faith, heritage, learning, and creative expression.</p>
+          <p>Rooted in culture. Rising with purpose. Empowering young people in Dallas–Fort Worth through heritage, faith, literacy, creativity, and mentorship.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Organization</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="impact.html">Impact &amp; Goals</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="book-club.html">Book Club</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Community</h4>
+          <h4>Community &amp; Policies</h4>
           <ul>
-            <li><a href="book-club.html">Book club</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="safeguarding.html">Child Safeguarding</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
 
@@ -281,13 +336,19 @@
             <li><a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a></li>
             <li><a href="tel:+14693640694">469-364-0694</a></li>
             <li>P.O. Box 550221<br>Dallas, TX 75355-0221</li>
+            <li>Service area: Dallas–Fort Worth, TX</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Youths at Heart Corporation. All rights reserved.</span>
-        <a href="#main">Back to top</a>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="safeguarding.html">Child Safeguarding</a>
+          <a href="#main">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>

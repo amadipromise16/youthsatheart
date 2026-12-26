@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn about Youths at Heart Corporation, our mission in Dallas–Fort Worth, founder Emmanuel Ndubuisi Onyegbule, and our six guiding values.">
+  <meta name="description" content="Learn about Youths at Heart Corporation, our mission, vision, core values, founder Emmanuel Ndubuisi Onyegbule, and commitment to empowering youth in Dallas–Fort Worth.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#083b1e">
-  <title>About Us | Youths at Heart Corporation</title>
+  <title>About Youths at Heart Corporation | Our Mission and Vision</title>
+  <link rel="canonical" href="https://amadipromise16.github.io/youthsatheart/about.html">
+  <meta property="og:site_name" content="Youths at Heart Corporation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Youths at Heart Corporation | Our Mission and Vision">
+  <meta property="og:description" content="Our story, mission, guiding values, founder Emmanuel Ndubuisi Onyegbule, and commitment to young people in Dallas–Fort Worth.">
+  <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/about.html">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About Youths at Heart Corporation | Our Mission and Vision">
+  <meta name="twitter:description" content="Learn about Youths at Heart Corporation, our mission, values, and founder in Dallas–Fort Worth, Texas.">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="topbar">
     <div class="wrap">
@@ -23,7 +35,9 @@
         </svg>
         Dallas–Fort Worth, Texas
       </span>
-      <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      <div class="topbar-links">
+        <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      </div>
     </div>
   </div>
 
@@ -47,7 +61,20 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="about.html" aria-current="page">About us</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown-trigger" href="about.html" aria-current="page">
+            About Us
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html" aria-current="page">Our Story &amp; Mission</a>
+            <a href="impact.html">Impact &amp; Goals</a>
+            <a href="safeguarding.html">Child Safeguarding</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <a class="nav-link nav-dropdown-trigger" href="programs.html">
             Programs
@@ -55,17 +82,19 @@
               <path d="M5 7.5L10 12.5L15 7.5"/>
             </svg>
           </a>
-          <div class="nav-dropdown-menu" role="menu">
-            <a href="programs.html" role="menuitem">All Programs</a>
-            <a href="programs.html#culture" role="menuitem">Culture &amp; Heritage</a>
-            <a href="programs.html#faith" role="menuitem">Faith &amp; Reading</a>
-            <a href="programs.html#creativity" role="menuitem">Creativity &amp; Arts</a>
+          <div class="nav-dropdown-menu">
+            <a href="programs.html">All Programs</a>
+            <a href="programs.html#culture">Culture &amp; Heritage</a>
+            <a href="programs.html#faith">Faith &amp; Character</a>
+            <a href="programs.html#creativity">Creativity &amp; Arts</a>
+            <a href="programs.html#register">Register Your Interest</a>
           </div>
         </div>
         <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="book-club.html">Book club</a>
+        <a class="nav-link" href="book-club.html">Book Club</a>
         <a class="nav-link" href="gallery.html">Gallery</a>
-        <a class="nav-link" href="get-involved.html">Get involved</a>
+        <a class="nav-link" href="get-involved.html">Get Involved</a>
+        <a class="nav-link" href="contact.html">Contact</a>
         <a class="btn-donate" href="donate.html">Donate</a>
       </nav>
 
@@ -89,129 +118,191 @@
         </svg>
       </button>
     </div>
-    <nav class="drawer-links">
+    <nav class="drawer-links" aria-label="Mobile pages">
       <a href="index.html">Home</a>
-      <a href="about.html" aria-current="page">About us</a>
+      <a href="about.html" aria-current="page">About Us</a>
+      <a href="impact.html">Our Impact</a>
       <a href="programs.html">Programs</a>
       <a href="events.html">Events</a>
-      <a href="book-club.html">Book club</a>
+      <a href="book-club.html">Book Club</a>
       <a href="gallery.html">Gallery</a>
-      <a href="get-involved.html">Get involved</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
+    <div class="drawer-divider" aria-hidden="true"></div>
+    <div class="drawer-sublinks">
+      <a href="faq.html">FAQ</a>
+      <a href="safeguarding.html">Child Safeguarding</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
     <div class="drawer-cta">
       <a class="btn-donate" href="donate.html">Donate</a>
     </div>
   </aside>
 
   <main id="main">
+    <!-- 1. About Youths at Heart Corporation -->
     <section class="page-hero">
       <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">About Us</span>
+        </nav>
         <div class="page-hero-inner" data-reveal="fade">
-          <div class="eyebrow">Who we are</div>
+          <div class="eyebrow">About Youths at Heart Corporation</div>
           <h1>Building the next generation, together.</h1>
-          <p>Youths at Heart Corporation is a Dallas–Fort Worth nonprofit committed to empowering Nigerian and African-American youth through faith, heritage, creative expression, and steadfast mentorship.</p>
+          <p>Youths at Heart Corporation is a community-centered youth organization in Dallas–Fort Worth dedicated to empowering young people through cultural pride, faith, creative expression, literacy, and mentorship.</p>
         </div>
       </div>
     </section>
 
+    <!-- 2. Our Story & 3. Our Mission -->
     <section class="section section-white">
       <div class="wrap">
         <div class="split-grid">
           <div class="editorial-copy" data-reveal>
-            <div class="eyebrow">Our purpose</div>
-            <h2>Grounded in faith, proud of our roots.</h2>
-            <p>Youths at Heart Corporation is dedicated to empowering young people in the United States, with a special focus on Nigerian youth and families across the Dallas–Fort Worth community.</p>
-            <p>Our mission is to create consistent, welcoming opportunities for talent discovery, cultural expression, academic curiosity, personal growth, and faith-based inspiration—helping young people rise with confidence and serve their communities with gratitude.</p>
+            <div class="eyebrow">Our story &amp; mission</div>
+            <h2>Rooted in culture. Rising with purpose.</h2>
+            <p>Youths at Heart Corporation grew out of a long-standing dedication to mentoring young people, encouraging their gifts, and keeping cultural traditions alive across generations. Founded in Dallas, Texas by Emmanuel Ndubuisi Onyegbule, the organization welcomes families seeking purposeful, positive spaces for youth growth.</p>
+            <p><strong>Our Mission:</strong> To empower youth in the United States—with a special focus on Nigerian and African-American youth in Dallas–Fort Worth—by creating meaningful opportunities for talent discovery, cultural expression, literacy, personal growth, and faith-based inspiration.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="programs.html">
-                Explore our programs
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 10h12m-5-5 5 5-5 5"/>
-                </svg>
-              </a>
-              <a class="btn btn-outline" href="get-involved.html">Connect with us</a>
+              <a class="btn btn-primary" href="programs.html">Explore Our Programs</a>
+              <a class="btn btn-outline" href="impact.html">Our Impact &amp; Goals</a>
             </div>
           </div>
           <div class="editorial-photo" data-reveal="media">
-            <img src="assets/hero.webp" alt="Smiling Nigerian-American youth gathered together in Dallas" loading="lazy">
+            <img src="assets/hero.webp" alt="Nigerian-American youth smiling and sharing fellowship outdoors in Dallas" loading="lazy">
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-cream">
+    <!-- 4. Our Vision -->
+    <section class="section section-cream" aria-labelledby="vision-heading">
       <div class="wrap">
-        <div class="founder-card" data-reveal>
-          <div class="eyebrow">Leadership &amp; heritage</div>
-          <h2>Emmanuel Ndubuisi Onyegbule</h2>
-          <p class="founder-role">Founder, Youths at Heart Corporation</p>
-          <p>Raised in Imo State, Nigeria, Emmanuel began serving young people through the Boys' Brigade of Nigeria in 1984 and later became a diocesan commandant in Umuahia. Those formative years shaped his lifelong conviction that when young people are mentored with patience, discipline, and faith, they discover capabilities that bless entire communities.</p>
-          <p>After moving to the United States in the 1990s, he carried that same calling forward and founded Youths at Heart Corporation in Dallas, Texas—bridging Nigerian cultural heritage with opportunities for young people across North Texas to thrive.</p>
+        <div class="vision-box" data-reveal>
+          <div class="eyebrow" id="vision-heading">Our vision</div>
+          <blockquote>"To inspire a generation of confident, compassionate, and purpose-driven young people who value their cultural heritage, develop their talents, and contribute positively to their families and communities."</blockquote>
+          <p class="form-note">Proposed organizational vision statement prepared for ongoing organizational review.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-white">
+    <!-- 5. Our Core Values -->
+    <section class="section section-white" aria-labelledby="values-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">Guiding principles</div>
-            <h2>Our core values.</h2>
+            <div class="eyebrow">Our core values</div>
+            <h2 id="values-heading">Six principles guiding everything we do.</h2>
           </div>
-          <p>Six enduring commitments guide every workshop, performance, mentorship gathering, and community partnership.</p>
+          <p>These core values anchor every gathering, rehearsal, reading circle, and community celebration.</p>
         </div>
 
         <div class="values-grid">
           <article class="value-card" data-reveal data-delay="1">
             <span class="card-index">01</span>
             <h3>Faith &amp; gratitude</h3>
-            <p>Encouraging love for God, integrity of character, and genuine appreciation for life.</p>
+            <p>Encouraging love for God, strong character, and heartfelt appreciation for life.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="2">
             <span class="card-index">02</span>
             <h3>Talent &amp; creativity</h3>
-            <p>Giving young people meaningful stages and supportive spaces to express their gifts.</p>
+            <p>Giving young people welcoming spaces and supportive stages to express themselves.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="3">
             <span class="card-index">03</span>
             <h3>Community &amp; culture</h3>
-            <p>Building belonging across generations while honoring and preserving Nigerian traditions.</p>
+            <p>Building belonging across families while honoring and preserving Nigerian traditions.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="1">
             <span class="card-index">04</span>
             <h3>Learning &amp; growth</h3>
-            <p>Developing literacy, discipline, and communication skills that open doors and inspire leadership.</p>
+            <p>Developing literacy, language, and life skills that open doors and inspire leadership.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="2">
             <span class="card-index">05</span>
             <h3>Mentorship</h3>
-            <p>Walking alongside youth as they uncover their passions, values, and future vocations.</p>
+            <p>Guiding youth patiently as they discover their passions, confidence, and future paths.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="3">
             <span class="card-index">06</span>
             <h3>Service</h3>
-            <p>Creating purposeful opportunities for young people to serve, perform, and uplift neighbors.</p>
+            <p>Creating opportunities for young people to serve, perform, and connect meaningfully with others.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <!-- 6. Our Approach & 7. Who We Serve -->
     <section class="section section-cream">
       <div class="wrap">
+        <div class="impact-grid">
+          <article class="impact-item" data-reveal data-delay="1">
+            <div class="eyebrow">Our approach</div>
+            <h3>Whole-person youth development</h3>
+            <p>We bring together cultural heritage, performing arts, Bible reading, book club literacy, mentorship, and community recognition so young people can grow spiritually, intellectually, creatively, and socially—not in isolation, but surrounded by caring families and role models.</p>
+          </article>
+
+          <article class="impact-item" data-reveal data-delay="2">
+            <div class="eyebrow">Who we serve</div>
+            <h3>Youth &amp; families in Dallas–Fort Worth</h3>
+            <p>Youths at Heart Corporation serves young people in the United States, with a dedicated focus on Nigerian and African-American youth across Dallas–Fort Worth, Texas. Parents, caregivers, volunteers, educators, churches, and neighborhood partners are welcomed as active allies in every young person's journey.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Our Founder & 9. Leadership Team -->
+    <section class="section section-white" aria-labelledby="founder-heading">
+      <div class="wrap">
+        <div class="founder-card" data-reveal>
+          <div class="eyebrow">Our founder</div>
+          <h2 id="founder-heading">Emmanuel Ndubuisi Onyegbule</h2>
+          <p class="founder-role">Founder, Youths at Heart Corporation</p>
+          <!-- Add an approved portrait photograph of Emmanuel Ndubuisi Onyegbule here once provided by the organization -->
+          <p>Raised in Imo State, Nigeria, Emmanuel began serving young people through the Boys' Brigade of Nigeria in 1984 and later became a diocesan commandant in Umuahia. Those years of youth leadership instilled a lifelong dedication to encouraging character, fellowship, and purposeful service among young people.</p>
+          <p>After moving to the United States in the 1990s, he carried that calling forward and founded Youths at Heart Corporation in Dallas, Texas, creating opportunities for Nigerian and African-American youth to discover their talents and celebrate their heritage.</p>
+        </div>
+
+        <div class="notice-box" style="margin-top: 28px; margin-bottom: 0;" data-reveal>
+          <strong>Our Leadership &amp; Community Team</strong>
+          <p>Youths at Heart Corporation collaborates with dedicated parents, mentors, and community volunteers across Dallas–Fort Worth. Official board and leadership profiles will be published here once confirmed by the organization. To reach leadership directly, visit our <a href="contact.html" style="text-decoration: underline;">Contact Us</a> page.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Our Commitment to Young People & 11. Call to Action -->
+    <section class="section section-cream">
+      <div class="wrap">
+        <div class="vision-box" style="margin-bottom: 36px;" data-reveal>
+          <div class="eyebrow">Our commitment to young people</div>
+          <h2 style="font-size: clamp(1.55rem, 2.5vw, 2.1rem); margin-bottom: 12px;">Dignity, encouragement, and child safety come first.</h2>
+          <p style="margin-bottom: 16px;">Every child and young person who participates in Youths at Heart Corporation deserves an encouraging, respectful, and safe environment. Program participation and inquiries for minors are designed around parent and legal guardian involvement.</p>
+          <a class="inline-link" href="safeguarding.html">
+            Read our Child Safeguarding commitments
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12m-5-5 5 5-5 5"/>
+            </svg>
+          </a>
+        </div>
+
         <div class="cta-band" data-reveal>
           <div>
             <div class="eyebrow">Walk with us</div>
-            <h2>Ready to introduce your family or partner with us?</h2>
-            <p>Reach out to learn more about upcoming youth sessions, volunteer roles, and community gatherings.</p>
+            <h2>Ready to connect your family or support our youth?</h2>
+            <p>Explore our programs, volunteer your gifts, or reach out directly to our Dallas–Fort Worth team.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-leaf" href="get-involved.html">Get involved</a>
-            <a class="btn btn-ghost-light" href="donate.html">Support our mission</a>
+            <a class="btn btn-leaf" href="get-involved.html">Get Involved</a>
+            <a class="btn btn-ghost-light" href="contact.html">Contact Us</a>
           </div>
         </div>
       </div>
@@ -237,26 +328,32 @@
               <span class="brand-sub">Corporation</span>
             </span>
           </a>
-          <p>A Dallas–Fort Worth nonprofit nurturing Nigerian and African-American youth through faith, heritage, learning, and creative expression.</p>
+          <p>Rooted in culture. Rising with purpose. Empowering young people in Dallas–Fort Worth through heritage, faith, literacy, creativity, and mentorship.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Organization</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="impact.html">Impact &amp; Goals</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="book-club.html">Book Club</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Community</h4>
+          <h4>Community &amp; Policies</h4>
           <ul>
-            <li><a href="book-club.html">Book club</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="safeguarding.html">Child Safeguarding</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
 
@@ -266,13 +363,19 @@
             <li><a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a></li>
             <li><a href="tel:+14693640694">469-364-0694</a></li>
             <li>P.O. Box 550221<br>Dallas, TX 75355-0221</li>
+            <li>Service area: Dallas–Fort Worth, TX</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Youths at Heart Corporation. All rights reserved.</span>
-        <a href="#main">Back to top</a>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="safeguarding.html">Child Safeguarding</a>
+          <a href="#main">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>

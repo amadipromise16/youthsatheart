@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Youths at Heart Book Club encourages a love of reading and learning through featured titles including I Love Mum, I Love Dad, and Basic Things You Should Know.">
+  <meta name="description" content="Youths at Heart Book Club encourages reading, family conversation, and literacy with featured titles I Love Mum, I Love Dad, and Basic Things You Should Know.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#083b1e">
-  <title>Book Club | Youths at Heart Corporation</title>
+  <title>Youth Book Club and Literacy Activities | Youths at Heart Corporation</title>
+  <link rel="canonical" href="https://amadipromise16.github.io/youthsatheart/book-club.html">
+  <meta property="og:site_name" content="Youths at Heart Corporation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youth Book Club and Literacy Activities | Youths at Heart Corporation">
+  <meta property="og:description" content="Encourage a lifelong love of reading through featured family titles, reading activities, and parent literacy resources.">
+  <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/book-club.html">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/hero-home.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Youth Book Club and Literacy Activities | Youths at Heart Corporation">
+  <meta name="twitter:description" content="Featured Youth Book Club titles, benefits of reading, and family literacy resources from Youths at Heart Corporation.">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/hero-home.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="topbar">
     <div class="wrap">
@@ -23,7 +35,9 @@
         </svg>
         Dallas–Fort Worth, Texas
       </span>
-      <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      <div class="topbar-links">
+        <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      </div>
     </div>
   </div>
 
@@ -47,7 +61,20 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="about.html">About us</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown-trigger" href="about.html">
+            About Us
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html">Our Story &amp; Mission</a>
+            <a href="impact.html">Impact &amp; Goals</a>
+            <a href="safeguarding.html">Child Safeguarding</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <a class="nav-link nav-dropdown-trigger" href="programs.html">
             Programs
@@ -55,17 +82,19 @@
               <path d="M5 7.5L10 12.5L15 7.5"/>
             </svg>
           </a>
-          <div class="nav-dropdown-menu" role="menu">
-            <a href="programs.html" role="menuitem">All Programs</a>
-            <a href="programs.html#culture" role="menuitem">Culture &amp; Heritage</a>
-            <a href="programs.html#faith" role="menuitem">Faith &amp; Reading</a>
-            <a href="programs.html#creativity" role="menuitem">Creativity &amp; Arts</a>
+          <div class="nav-dropdown-menu">
+            <a href="programs.html">All Programs</a>
+            <a href="programs.html#culture">Culture &amp; Heritage</a>
+            <a href="programs.html#faith">Faith &amp; Character</a>
+            <a href="programs.html#creativity">Creativity &amp; Arts</a>
+            <a href="programs.html#register">Register Your Interest</a>
           </div>
         </div>
         <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="book-club.html" aria-current="page">Book club</a>
+        <a class="nav-link" href="book-club.html" aria-current="page">Book Club</a>
         <a class="nav-link" href="gallery.html">Gallery</a>
-        <a class="nav-link" href="get-involved.html">Get involved</a>
+        <a class="nav-link" href="get-involved.html">Get Involved</a>
+        <a class="nav-link" href="contact.html">Contact</a>
         <a class="btn-donate" href="donate.html">Donate</a>
       </nav>
 
@@ -89,120 +118,271 @@
         </svg>
       </button>
     </div>
-    <nav class="drawer-links">
+    <nav class="drawer-links" aria-label="Mobile pages">
       <a href="index.html">Home</a>
-      <a href="about.html">About us</a>
+      <a href="about.html">About Us</a>
+      <a href="impact.html">Our Impact</a>
       <a href="programs.html">Programs</a>
       <a href="events.html">Events</a>
-      <a href="book-club.html" aria-current="page">Book club</a>
+      <a href="book-club.html" aria-current="page">Book Club</a>
       <a href="gallery.html">Gallery</a>
-      <a href="get-involved.html">Get involved</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
+    <div class="drawer-divider" aria-hidden="true"></div>
+    <div class="drawer-sublinks">
+      <a href="faq.html">FAQ</a>
+      <a href="safeguarding.html">Child Safeguarding</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
     <div class="drawer-cta">
       <a class="btn-donate" href="donate.html">Donate</a>
     </div>
   </aside>
 
   <main id="main">
+    <!-- 1. Book Club Introduction -->
     <section class="page-hero">
       <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Book Club</span>
+        </nav>
         <div class="page-hero-inner" data-reveal="fade">
-          <div class="eyebrow">Book club</div>
+          <div class="eyebrow">Youth book club</div>
           <h1>Open a book. Open a world.</h1>
-          <p>Our Book Club nurtures a lasting love of reading, strong family appreciation, and practical wisdom for young readers across Dallas–Fort Worth.</p>
+          <p>The Youths at Heart Book Club encourages children and young people to discover the joy of reading, build everyday wisdom, and share meaningful conversations with their families.</p>
+          <div class="hero-actions" style="margin-top: 22px;">
+            <a class="btn btn-primary" href="programs.html?topic=Book%20club#register">Ask About Joining</a>
+            <a class="btn btn-outline" href="#featured-books">See Featured Books</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-white">
+    <!-- 2. Benefits of Reading -->
+    <section class="section section-white" aria-labelledby="benefits-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">Featured titles</div>
-            <h2>Stories that build gratitude and wisdom.</h2>
+            <div class="eyebrow">Why reading matters</div>
+            <h2 id="benefits-heading">Benefits of reading together.</h2>
           </div>
-          <p>Illustrative title displays representing the core books highlighted in the Youths at Heart reading circle.</p>
+          <p>Regular reading strengthens more than classroom skills—it nurtures empathy, gratitude, curiosity, and confident expression.</p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card" data-reveal data-delay="1">
+            <span class="card-index">01</span>
+            <h3>Stronger language &amp; focus</h3>
+            <p>Reading builds vocabulary, comprehension, spelling readiness, and clear writing habits that support academic success.</p>
+          </article>
+
+          <article class="value-card" data-reveal data-delay="2">
+            <span class="card-index">02</span>
+            <h3>Character &amp; family appreciation</h3>
+            <p>Thoughtful stories invite young readers to reflect on respect, kindness, gratitude for parents, and responsible choices.</p>
+          </article>
+
+          <article class="value-card" data-reveal data-delay="3">
+            <span class="card-index">03</span>
+            <h3>Confidence to speak &amp; share</h3>
+            <p>Discussing books with peers and family members helps children articulate ideas calmly and listen respectfully to others.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Books -->
+    <section class="section section-cream" id="featured-books" aria-labelledby="books-heading">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Featured books</div>
+            <h2 id="books-heading">Titles highlighted by the Book Club.</h2>
+          </div>
+          <p>Illustrative title displays representing the featured titles listed by Youths at Heart Corporation. Contact us directly for book availability and current edition details.</p>
         </div>
 
         <div class="book-showcase">
           <article class="book-item" data-reveal data-delay="1">
-            <div class="book-cover cover-forest">
+            <div class="book-cover cover-forest" role="img" aria-label="Illustrative title card for I Love Mum">
               <small>Book club</small>
               <strong>I Love Mum</strong>
               <small>Youths at Heart</small>
             </div>
             <div>
               <h3>I Love Mum</h3>
-              <p>A heartfelt celebration of maternal love, family respect, and the everyday sacrifices mothers make in guiding children with grace.</p>
+              <p>A warm, family-centered title encouraging young readers to appreciate a mother's care, patience, and enduring love.</p>
             </div>
           </article>
 
           <article class="book-item" data-reveal data-delay="2">
-            <div class="book-cover cover-ochre">
+            <div class="book-cover cover-ochre" role="img" aria-label="Illustrative title card for I Love Dad">
               <small>Book club</small>
               <strong>I Love Dad</strong>
               <small>Youths at Heart</small>
             </div>
             <div>
               <h3>I Love Dad</h3>
-              <p>Encourages gratitude, dialogue, and appreciation for fathers and mentors who provide steady leadership and care.</p>
+              <p>Celebrates gratitude, dialogue, and respect for fathers and positive male role models who guide and support children.</p>
             </div>
           </article>
 
           <article class="book-item" data-reveal data-delay="3">
-            <div class="book-cover cover-terracotta">
+            <div class="book-cover cover-terracotta" role="img" aria-label="Illustrative title card for Basic Things You Should Know">
               <small>Book club</small>
               <strong>Basic Things You Should Know</strong>
               <small>Youths at Heart</small>
             </div>
             <div>
               <h3>Basic Things You Should Know</h3>
-              <p>Practical foundational lessons designed to sharpen curiosity, everyday character, and confident decision-making for growing youth.</p>
+              <p>Introduces foundational everyday knowledge, curiosity, and practical awareness to help growing youth feel prepared and capable.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-cream">
+    <!-- 4. Reading Activities, 5. Reading Schedule & 7. Word Challenges -->
+    <section class="section section-white" aria-labelledby="activities-reading-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">How it works</div>
-            <h2>Joining the reading circle is simple.</h2>
+            <div class="eyebrow">Reading activities &amp; schedule</div>
+            <h2 id="activities-reading-heading">How young readers engage.</h2>
           </div>
-          <p>Parents, students, and educators can reach out anytime to request current book club information.</p>
+          <p>Book Club activities pair naturally with our Spelling &amp; Literacy encouragement and Faith &amp; Reading sessions.</p>
+        </div>
+
+        <div class="impact-grid" style="margin-bottom: 28px;">
+          <article class="impact-item" data-reveal data-delay="1">
+            <span class="card-index">Reading Activities</span>
+            <h3>Guided reading &amp; shared reflection</h3>
+            <p>Children explore featured books at home with family and share reflections, favorite lessons, and new vocabulary words in supportive community discussions.</p>
+          </article>
+
+          <article class="impact-item" data-reveal data-delay="2">
+            <span class="card-index">Literacy &amp; Word Challenges</span>
+            <h3>Spelling &amp; vocabulary building</h3>
+            <p>Alongside book reading, youth can take part in our <a href="programs.html#program-literacy" style="text-decoration: underline;">Spelling &amp; Literacy</a> word challenges designed to strengthen language confidence in an encouraging environment.</p>
+          </article>
+        </div>
+
+        <div class="notice-box" data-reveal>
+          <strong>Reading Schedule</strong>
+          <p>Specific upcoming Book Club meeting dates and reading calendars are shared directly with participating families. Contact Youths at Heart Corporation to ask about the next session in Dallas–Fort Worth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Parent and Educator Resources -->
+    <section class="section section-cream" aria-labelledby="resources-heading">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Parent &amp; educator resources</div>
+            <h2 id="resources-heading">Simple ways to encourage reading at home.</h2>
+          </div>
+          <p>Practical, screen-free habits parents, guardians, and teachers can use alongside Book Club titles.</p>
         </div>
 
         <div class="values-grid">
           <article class="value-card" data-reveal data-delay="1">
+            <span class="card-index">Tip 01</span>
+            <h3>Read aloud together</h3>
+            <p>Set aside 15 minutes a few evenings each week to take turns reading pages aloud—even older readers benefit from hearing rhythm and expression.</p>
+          </article>
+
+          <article class="value-card" data-reveal data-delay="2">
+            <span class="card-index">Tip 02</span>
+            <h3>Ask open-ended questions</h3>
+            <p>Invite reflection with gentle prompts: "Which moment stood out to you?" "What did this remind you of in our own family?" "What new word did you notice?"</p>
+          </article>
+
+          <article class="value-card" data-reveal data-delay="3">
+            <span class="card-index">Tip 03</span>
+            <h3>Celebrate consistency</h3>
+            <p>Praise steady reading effort rather than speed. Finishing a chapter, learning a new word, or retelling a story builds lasting confidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. How to Join & 9. Book Club FAQs -->
+    <section class="section section-white" aria-labelledby="join-heading">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">How to join</div>
+            <h2 id="join-heading">Parent-guided steps to get started.</h2>
+          </div>
+          <p>To protect children's privacy, Book Club inquiries are submitted by parents, legal guardians, or educators—never requiring children to share personal information online.</p>
+        </div>
+
+        <div class="values-grid" style="margin-bottom: 52px;">
+          <article class="value-card" data-reveal data-delay="1">
             <span class="card-index">01</span>
-            <h3>Reach out to us</h3>
-            <p>Send a quick inquiry using our contact form or call our Dallas office to ask about upcoming reading groups.</p>
+            <h3>Parent or guardian reaches out</h3>
+            <p>Submit a brief Book Club inquiry on our Programs or Contact page, or call <a href="tel:+14693640694" style="text-decoration: underline;">469-364-0694</a>.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="2">
             <span class="card-index">02</span>
-            <h3>Receive featured titles</h3>
-            <p>Get details on our featured books and recommended reading materials suited for your child's age group.</p>
+            <h3>Receive title &amp; schedule details</h3>
+            <p>Our team shares information about featured titles, reading recommendations, and any upcoming family sessions.</p>
           </article>
 
           <article class="value-card" data-reveal data-delay="3">
             <span class="card-index">03</span>
-            <h3>Read &amp; discuss together</h3>
-            <p>Students build vocabulary, listening skills, and thoughtful reflection alongside supportive peers and families.</p>
+            <h3>Read &amp; participate together</h3>
+            <p>Encourage young readers at home and join community literacy gatherings when announced.</p>
           </article>
         </div>
 
-        <div class="cta-band" style="margin-top: 56px;" data-reveal>
+        <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">Get details</div>
+            <div class="eyebrow">Book club FAQ</div>
+            <h2>Common questions from parents.</h2>
+          </div>
+          <p>See our full <a href="faq.html" style="text-decoration: underline;">FAQ page</a> for additional organization questions.</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>How do I get copies of the featured books?</summary>
+            <div class="faq-answer">
+              <p>Contact Youths at Heart Corporation by email at <a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a> or phone at <a href="tel:+14693640694">469-364-0694</a> for current information on featured Book Club titles, including <em>I Love Mum</em>, <em>I Love Dad</em>, and <em>Basic Things You Should Know</em>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do children need to create an online account to participate?</summary>
+            <div class="faq-answer">
+              <p>No. This website does not require user accounts and does not collect personal information directly from children. All inquiries should be initiated by a parent or legal guardian.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can schools, churches, or parents recommend reading activities?</summary>
+            <div class="faq-answer">
+              <p>Yes. Educators, parents, and community groups interested in literacy collaboration are welcome to reach out through our <a href="get-involved.html#partner">Become a Partner</a> section.</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- 10. Contact / Registration CTA -->
+        <div class="cta-band" style="margin-top: 52px;" data-reveal>
+          <div>
+            <div class="eyebrow">Join the reading circle</div>
             <h2>Ask about the Youths at Heart Book Club.</h2>
-            <p>We would be glad to share book availability and upcoming reading sessions with your family.</p>
+            <p>Parents and legal guardians can inquire today about featured titles and upcoming literacy gatherings.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-leaf" href="get-involved.html?topic=Book%20club">Ask about book club</a>
-            <a class="btn btn-ghost-light" href="programs.html">View all programs</a>
+            <a class="btn btn-leaf" href="programs.html?topic=Book%20club#register">Register Book Club Interest</a>
+            <a class="btn btn-ghost-light" href="contact.html?topic=Book%20club">Contact Us</a>
           </div>
         </div>
       </div>
@@ -228,26 +408,32 @@
               <span class="brand-sub">Corporation</span>
             </span>
           </a>
-          <p>A Dallas–Fort Worth nonprofit nurturing Nigerian and African-American youth through faith, heritage, learning, and creative expression.</p>
+          <p>Rooted in culture. Rising with purpose. Empowering young people in Dallas–Fort Worth through heritage, faith, literacy, creativity, and mentorship.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Organization</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="impact.html">Impact &amp; Goals</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="book-club.html">Book Club</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Community</h4>
+          <h4>Community &amp; Policies</h4>
           <ul>
-            <li><a href="book-club.html">Book club</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="safeguarding.html">Child Safeguarding</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
 
@@ -257,13 +443,19 @@
             <li><a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a></li>
             <li><a href="tel:+14693640694">469-364-0694</a></li>
             <li>P.O. Box 550221<br>Dallas, TX 75355-0221</li>
+            <li>Service area: Dallas–Fort Worth, TX</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Youths at Heart Corporation. All rights reserved.</span>
-        <a href="#main">Back to top</a>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="safeguarding.html">Child Safeguarding</a>
+          <a href="#main">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>

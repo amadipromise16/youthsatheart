@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Youths at Heart Corporation — Editorial Design System
-   Warm Ivory, Deep Forest Green & Fresh Leaf Green
+   Youths at Heart Corporation — Accessible Editorial Design System
+   Warm Ivory, Deep Forest Green & Leaf Green (WCAG 2.2 AA Compliant)
    ========================================================================== */
 
 :root {
@@ -8,16 +8,23 @@
   --forest-deep: #052c15;
   --green: #14532d;
   --leaf: #6ea925;
-  --leaf-hover: #5c911c;
+  --leaf-btn: #4f8215;
+  --leaf-btn-hover: #3f6b0f;
+  --leaf-text: #3c6b10;
   --wave-light: #c4de74;
   --wave-mid: #74ac30;
   --gold: #e4b52c;
   --cream: #fbf8ef;
-  --cream-warm: #f5f0e2;
+  --cream-warm: #f4efe0;
   --surface: #ffffff;
   --ink: #0d2b19;
-  --muted: #4b5d52;
-  --line: #e2e5dc;
+  --muted: #44564b;
+  --line: #dfe3d8;
+  --error: #a61e22;
+  --error-bg: #fdf2f2;
+  --success: #14532d;
+  --success-bg: #eef7f0;
+  --info-bg: #f3f7ec;
   --shadow-sm: 0 6px 20px rgba(8, 59, 30, 0.06);
   --shadow-md: 0 14px 36px rgba(8, 59, 30, 0.09);
   --shadow-lg: 0 24px 56px rgba(5, 44, 21, 0.16);
@@ -35,14 +42,14 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 98px;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink);
   background-color: var(--cream);
   -webkit-font-smoothing: antialiased;
@@ -72,7 +79,7 @@ h2,
 h3 {
   font-family: var(--font-serif);
   color: var(--forest);
-  line-height: 1.12;
+  line-height: 1.14;
   letter-spacing: -0.02em;
 }
 
@@ -104,21 +111,44 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--leaf);
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .skip-link {
   position: absolute;
-  top: -100px;
+  top: -120px;
   left: 16px;
   z-index: 200;
-  padding: 10px 16px;
+  padding: 11px 18px;
   background: var(--forest);
   color: #ffffff;
-  border-radius: 6px;
-  font-weight: 600;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
 }
 
 .skip-link:focus {
@@ -137,7 +167,7 @@ select:focus-visible {
 
 .topbar {
   background-color: var(--forest);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   font-size: 0.84rem;
   font-weight: 500;
 }
@@ -164,8 +194,14 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
+.topbar-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
 .topbar-phone {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.92);
   transition: color 0.2s ease;
 }
 
@@ -176,48 +212,48 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Site Header & Navigation
+   Site Header & Consistent Navigation
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(251, 248, 239, 0.96);
+  background-color: rgba(251, 248, 239, 0.97);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   transition: box-shadow 0.25s ease;
 }
 
 .site-header.is-scrolled {
-  box-shadow: 0 6px 24px rgba(8, 59, 30, 0.07);
+  box-shadow: 0 6px 24px rgba(8, 59, 30, 0.08);
 }
 
 .nav-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   min-height: 82px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 56px;
-  height: 54px;
+  width: 54px;
+  height: 52px;
   flex-shrink: 0;
 }
 
 .brand-divider {
   width: 1px;
-  height: 38px;
-  background-color: #ccd1c6;
+  height: 36px;
+  background-color: #cbd0c5;
   flex-shrink: 0;
 }
 
@@ -230,7 +266,7 @@ select:focus-visible {
 .brand-name {
   font-family: var(--font-sans);
   font-weight: 800;
-  font-size: 1.12rem;
+  font-size: 1.06rem;
   letter-spacing: 0.01em;
   color: var(--forest);
   text-transform: uppercase;
@@ -239,31 +275,32 @@ select:focus-visible {
 .brand-sub {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.26em;
-  color: var(--leaf);
+  font-size: 0.74rem;
+  letter-spacing: 0.24em;
+  color: var(--leaf-text);
   text-transform: uppercase;
   margin-top: 3px;
 }
 
-/* Desktop Links */
+/* Desktop Navigation */
 
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 .nav-link {
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: var(--ink);
   padding: 6px 0;
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -274,7 +311,7 @@ select:focus-visible {
   right: 0;
   bottom: 0;
   height: 2px;
-  background-color: var(--leaf);
+  background-color: var(--leaf-btn);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s var(--ease-out);
@@ -290,20 +327,21 @@ select:focus-visible {
   transform: scaleX(1);
 }
 
-/* Programs Desktop Dropdown */
+/* Desktop Dropdowns */
 
 .nav-dropdown {
   position: relative;
 }
 
 .nav-dropdown-trigger svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   transition: transform 0.2s ease;
 }
 
 .nav-dropdown:hover .nav-dropdown-trigger svg,
-.nav-dropdown:focus-within .nav-dropdown-trigger svg {
+.nav-dropdown:focus-within .nav-dropdown-trigger svg,
+.nav-dropdown.is-open .nav-dropdown-trigger svg {
   transform: rotate(180deg);
 }
 
@@ -311,7 +349,7 @@ select:focus-visible {
   position: absolute;
   top: calc(100% + 10px);
   left: -14px;
-  min-width: 220px;
+  min-width: 224px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -334,7 +372,8 @@ select:focus-visible {
 }
 
 .nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu {
+.nav-dropdown:focus-within .nav-dropdown-menu,
+.nav-dropdown.is-open .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -344,13 +383,14 @@ select:focus-visible {
   display: block;
   padding: 9px 13px;
   border-radius: 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink);
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.nav-dropdown-menu a:hover {
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a[aria-current="page"] {
   background-color: var(--cream);
   color: var(--forest);
 }
@@ -359,22 +399,23 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 26px;
+  padding: 9px 22px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #7bb72c 0%, #659d1f 100%);
+  background: linear-gradient(180deg, #5d951b 0%, #4b7d13 100%);
   color: #ffffff;
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: 0.01em;
-  box-shadow: 0 3px 10px rgba(101, 157, 31, 0.28);
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(75, 125, 19, 0.28);
   transition: transform 0.2s var(--ease-out), box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-donate:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(101, 157, 31, 0.36);
-  filter: brightness(0.97);
+  box-shadow: 0 6px 16px rgba(75, 125, 19, 0.36);
+  filter: brightness(0.95);
 }
 
 /* 3-Line Mobile Hamburger Button */
@@ -394,7 +435,7 @@ select:focus-visible {
 }
 
 .nav-toggle:hover {
-  background-color: rgba(8, 59, 30, 0.06);
+  background-color: rgba(8, 59, 30, 0.07);
 }
 
 .hamburger-lines {
@@ -427,13 +468,13 @@ select:focus-visible {
   transform: translateY(-7.3px) rotate(-45deg);
 }
 
-/* Compact Mobile Slide-In Navigation Drawer (Does NOT cover whole screen) */
+/* Compact Mobile Slide-In Navigation Drawer */
 
 .drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background-color: rgba(5, 35, 18, 0.38);
+  background-color: rgba(5, 35, 18, 0.4);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.28s ease, visibility 0.28s ease;
@@ -449,7 +490,7 @@ select:focus-visible {
   top: 14px;
   right: 14px;
   z-index: 100;
-  width: min(275px, calc(100vw - 48px));
+  width: min(290px, calc(100vw - 44px));
   max-height: calc(100vh - 28px);
   overflow-y: auto;
   background-color: var(--cream);
@@ -457,7 +498,7 @@ select:focus-visible {
   border-radius: 16px;
   box-shadow: var(--shadow-lg);
   padding: 18px 18px 22px;
-  transform: translateX(calc(100% + 24px));
+  transform: translateX(calc(100% + 28px));
   opacity: 0;
   visibility: hidden;
   transition: transform 0.32s var(--ease-out), opacity 0.24s ease, visibility 0.28s;
@@ -486,8 +527,8 @@ select:focus-visible {
 }
 
 .drawer-close {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 0;
   background: transparent;
   color: var(--forest);
@@ -511,7 +552,7 @@ select:focus-visible {
   padding: 10px 12px;
   border-radius: 9px;
   font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
   display: flex;
@@ -522,7 +563,7 @@ select:focus-visible {
 
 .drawer-links a:hover,
 .drawer-links a[aria-current="page"] {
-  background-color: #eef2e5;
+  background-color: #ebf1e1;
   color: var(--forest);
 }
 
@@ -531,7 +572,32 @@ select:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--leaf);
+  background-color: var(--leaf-btn);
+}
+
+.drawer-divider {
+  height: 1px;
+  background-color: var(--line);
+  margin: 10px 0;
+}
+
+.drawer-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 4px 12px;
+}
+
+.drawer-sublinks a {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 0;
+}
+
+.drawer-sublinks a:hover {
+  color: var(--forest);
+  text-decoration: underline;
 }
 
 .drawer-cta {
@@ -546,20 +612,20 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Buttons & Editorial Controls
+   Buttons & Interactive Links
    ========================================================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   min-height: 48px;
-  padding: 11px 24px;
+  padding: 11px 22px;
   border-radius: 12px;
   border: 1.5px solid transparent;
   font-family: var(--font-sans);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.22s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -568,11 +634,18 @@ select:focus-visible {
 .btn svg {
   width: 17px;
   height: 17px;
+  flex-shrink: 0;
   transition: transform 0.22s var(--ease-out);
 }
 
 .btn:hover svg {
   transform: translateX(3px);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .btn-primary {
@@ -588,7 +661,7 @@ select:focus-visible {
 }
 
 .btn-outline {
-  background-color: rgba(255, 255, 255, 0.7);
+  background-color: rgba(255, 255, 255, 0.85);
   border-color: var(--forest);
   color: var(--forest);
 }
@@ -600,12 +673,12 @@ select:focus-visible {
 }
 
 .btn-leaf {
-  background: linear-gradient(180deg, #7bb72c 0%, #659d1f 100%);
+  background: linear-gradient(180deg, #5d951b 0%, #4b7d13 100%);
   color: #ffffff;
 }
 
 .btn-leaf:hover {
-  filter: brightness(0.95);
+  filter: brightness(0.94);
   transform: translateY(-2px);
 }
 
@@ -621,17 +694,17 @@ select:focus-visible {
 
 .btn-ghost-light {
   background-color: transparent;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.55);
   color: #ffffff;
 }
 
 .btn-ghost-light:hover {
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.14);
   border-color: #ffffff;
 }
 
 /* ==========================================================================
-   HOME HERO — Exact Editorial Blend from Uploaded Mockup
+   HOME HERO — Preserved Visual Identity + Enhanced Clarity
    ========================================================================== */
 
 .home-hero {
@@ -645,7 +718,7 @@ select:focus-visible {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 63%;
+  width: 60%;
   z-index: 1;
 }
 
@@ -656,7 +729,6 @@ select:focus-visible {
   object-position: center 22%;
 }
 
-/* Soft cream feather merging left typography cleanly into the Dallas photo */
 .home-hero-media::before {
   content: "";
   position: absolute;
@@ -664,9 +736,9 @@ select:focus-visible {
   background: linear-gradient(
     90deg,
     #f9f5eb 0%,
-    rgba(249, 245, 235, 0.94) 10%,
-    rgba(249, 245, 235, 0.55) 22%,
-    rgba(249, 245, 235, 0) 38%
+    rgba(249, 245, 235, 0.96) 11%,
+    rgba(249, 245, 235, 0.62) 24%,
+    rgba(249, 245, 235, 0) 42%
   );
   z-index: 2;
   pointer-events: none;
@@ -675,41 +747,69 @@ select:focus-visible {
 .home-hero-inner {
   position: relative;
   z-index: 3;
-  min-height: 470px;
+  min-height: 510px;
   display: flex;
   align-items: center;
   padding-top: 56px;
-  padding-bottom: 76px;
+  padding-bottom: 82px;
 }
 
 .home-hero-copy {
-  max-width: 500px;
+  max-width: 560px;
+}
+
+.hero-slogan {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--leaf-text);
+  margin-bottom: 14px;
+}
+
+.hero-slogan::before {
+  content: "";
+  width: 24px;
+  height: 2.5px;
+  background-color: var(--gold);
 }
 
 .home-hero-copy h1 {
-  font-size: clamp(2.65rem, 4.7vw, 4.1rem);
+  font-size: clamp(2.45rem, 4.3vw, 3.85rem);
   font-weight: 800;
-  line-height: 1.07;
+  line-height: 1.08;
   color: var(--forest);
   letter-spacing: -0.025em;
 }
 
-.home-hero-copy p {
+.home-hero-copy .hero-lead {
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 1.5vw, 1.24rem);
+  font-size: clamp(1.04rem, 1.35vw, 1.18rem);
   color: var(--ink);
-  margin-top: 18px;
-  margin-bottom: 30px;
-  line-height: 1.48;
+  margin-top: 16px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.home-hero-copy .hero-intro {
+  font-size: 0.98rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+  max-width: 520px;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
+  align-items: center;
 }
 
-/* Organic subtle green wave curves resting along the hero bottom-left */
 .hero-waves {
   position: absolute;
   left: 0;
@@ -727,23 +827,36 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Mission Banner (Full-Width Deep Forest Green Band)
+   Mission Banner
    ========================================================================== */
 
 .mission-band {
   background-color: var(--forest);
   color: #ffffff;
-  padding: 26px 0;
+  padding: 32px 0;
+}
+
+.mission-band-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+
+.mission-band h2 {
+  color: #ffffff;
+  font-size: 1.35rem;
+  margin-bottom: 6px;
 }
 
 .mission-band p {
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.93);
   font-family: var(--font-serif);
-  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
   line-height: 1.55;
-  text-align: center;
-  max-width: 820px;
-  margin: 0 auto;
+  max-width: 780px;
 }
 
 .mission-band strong {
@@ -752,11 +865,11 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Find Your Spark Section (Home Page 3-Card Showcase)
+   Core Sections & Find Your Spark
    ========================================================================== */
 
 .section {
-  padding: 78px 0;
+  padding: 76px 0;
 }
 
 .section-white {
@@ -776,10 +889,16 @@ select:focus-visible {
   margin-bottom: 42px;
 }
 
+.spark-header p {
+  max-width: 600px;
+  margin: 12px auto 0;
+  font-size: 1rem;
+}
+
 .spark-heading {
   display: inline-block;
   position: relative;
-  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
   font-weight: 800;
   color: var(--forest);
   padding-bottom: 14px;
@@ -818,7 +937,7 @@ select:focus-visible {
 .spark-card {
   background-color: var(--surface);
   border-radius: 16px;
-  border: 1px solid #e6e8df;
+  border: 1px solid #e4e7dd;
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: flex;
@@ -850,7 +969,7 @@ select:focus-visible {
 }
 
 .spark-body {
-  padding: 18px 18px 20px;
+  padding: 20px;
   display: grid;
   grid-template-columns: 44px 1fr;
   gap: 14px;
@@ -882,15 +1001,15 @@ select:focus-visible {
 }
 
 .spark-content h3 {
-  font-size: 1.38rem;
+  font-size: 1.32rem;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 
 .spark-content p {
-  font-size: 0.9rem;
-  line-height: 1.48;
-  margin-bottom: 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
 }
 
 .inline-link {
@@ -898,7 +1017,7 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--forest);
   transition: color 0.2s ease, gap 0.2s ease;
@@ -911,7 +1030,7 @@ select:focus-visible {
 }
 
 .inline-link:hover {
-  color: var(--leaf);
+  color: var(--leaf-text);
 }
 
 .inline-link:hover svg {
@@ -919,17 +1038,37 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Shared Editorial Section Headers & Inner Page Banners
+   Page Heroes, Breadcrumbs & Editorial Headings
    ========================================================================== */
 
 .page-hero {
   background-color: var(--cream-warm);
   border-bottom: 1px solid var(--line);
-  padding: 64px 0 56px;
+  padding: 56px 0 50px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.breadcrumb a:hover {
+  color: var(--forest);
+  text-decoration: underline;
+}
+
+.breadcrumb span[aria-hidden="true"] {
+  color: #9ba89f;
 }
 
 .page-hero-inner {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .eyebrow {
@@ -939,10 +1078,10 @@ select:focus-visible {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--leaf);
-  margin-bottom: 14px;
+  color: var(--leaf-text);
+  margin-bottom: 12px;
 }
 
 .eyebrow::before {
@@ -953,14 +1092,14 @@ select:focus-visible {
 }
 
 .page-hero h1 {
-  font-size: clamp(2.25rem, 4.2vw, 3.45rem);
+  font-size: clamp(2.2rem, 4vw, 3.35rem);
   font-weight: 800;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .page-hero p {
-  font-size: 1.08rem;
-  max-width: 640px;
+  font-size: 1.06rem;
+  max-width: 660px;
 }
 
 .section-head {
@@ -968,27 +1107,27 @@ select:focus-visible {
   align-items: flex-end;
   justify-content: space-between;
   gap: 32px;
-  margin-bottom: 42px;
+  margin-bottom: 40px;
 }
 
 .section-head h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
   font-weight: 800;
 }
 
 .section-head p {
-  max-width: 440px;
+  max-width: 460px;
   font-size: 0.98rem;
 }
 
 /* ==========================================================================
-   Editorial Split Layouts & Home Community Overview
+   Split Layouts, Cards, Goal Strips & Callout Banners
    ========================================================================== */
 
 .split-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  gap: 54px;
+  gap: 50px;
   align-items: center;
 }
 
@@ -1007,25 +1146,28 @@ select:focus-visible {
 }
 
 .editorial-copy h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
   font-weight: 800;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .editorial-copy p {
-  font-size: 1.03rem;
+  font-size: 1.01rem;
   margin-bottom: 16px;
 }
 
 .editorial-copy .hero-actions {
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .highlight-strip {
   display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.highlight-strip.cols-3 {
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  margin-top: 56px;
 }
 
 .highlight-card {
@@ -1033,7 +1175,7 @@ select:focus-visible {
   border: 1px solid var(--line);
   border-top: 3px solid var(--forest);
   border-radius: 12px;
-  padding: 26px 24px;
+  padding: 26px 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1048,33 +1190,71 @@ select:focus-visible {
 .highlight-kicker {
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: var(--leaf);
+  color: var(--leaf-text);
 }
 
 .highlight-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.28rem;
 }
 
 .highlight-card p {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   margin-bottom: 8px;
 }
 
-/* ==========================================================================
-   CTA Band
-   ========================================================================== */
+/* Status & Information Notices */
+
+.notice-box {
+  background-color: var(--info-bg);
+  border: 1px solid #d4e0c5;
+  border-left: 4px solid var(--forest);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+}
+
+.notice-box strong {
+  display: block;
+  color: var(--forest);
+  margin-bottom: 4px;
+  font-size: 0.96rem;
+}
+
+.notice-box p {
+  font-size: 0.93rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: #eaf2df;
+  color: var(--forest);
+}
+
+.status-badge.status-light {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* CTA Band */
 
 .cta-band {
   background-color: var(--forest);
   color: #ffffff;
   border-radius: 20px;
-  padding: 52px 54px;
+  padding: 48px 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 36px;
+  gap: 32px;
 }
 
 .cta-band .eyebrow {
@@ -1083,12 +1263,12 @@ select:focus-visible {
 
 .cta-band h2 {
   color: #ffffff;
-  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  font-size: clamp(1.75rem, 2.9vw, 2.45rem);
   margin-bottom: 10px;
 }
 
 .cta-band p {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(255, 255, 255, 0.88);
   max-width: 540px;
 }
 
@@ -1099,9 +1279,72 @@ select:focus-visible {
   flex-shrink: 0;
 }
 
+/* Newsletter Card */
+
+.newsletter-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 42px 44px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.newsletter-card h2 {
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  margin-bottom: 10px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.newsletter-row {
+  display: flex;
+  gap: 10px;
+}
+
+.newsletter-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #c5cec2;
+  background-color: #fcfbf7;
+  color: var(--ink);
+}
+
+.newsletter-row input:focus {
+  border-color: var(--forest);
+  background-color: #ffffff;
+}
+
 /* ==========================================================================
-   About Page — Founder & Numbered Values
+   About Page — Vision, Founder, Core Values, Commitment
    ========================================================================== */
+
+.vision-box {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--leaf-btn);
+  border-radius: 14px;
+  padding: 32px 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.vision-box blockquote {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.55rem);
+  color: var(--forest);
+  line-height: 1.45;
+  font-weight: 600;
+}
 
 .founder-card {
   background-color: var(--surface);
@@ -1118,16 +1361,16 @@ select:focus-visible {
 }
 
 .founder-role {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--leaf);
+  color: var(--leaf-text);
   margin-bottom: 18px;
 }
 
 .founder-card p {
-  font-size: 1.02rem;
+  font-size: 1rem;
   margin-bottom: 14px;
 }
 
@@ -1138,7 +1381,7 @@ select:focus-visible {
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 22px;
 }
 
 .value-card {
@@ -1155,30 +1398,30 @@ select:focus-visible {
   font-family: var(--font-serif);
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--leaf);
+  color: var(--leaf-text);
   letter-spacing: 0.08em;
 }
 
 .value-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.32rem;
 }
 
 .value-card p {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 /* ==========================================================================
-   Programs Page — Pillar Showcases & Clean Numbered Program Directory
+   Programs Page — Pillars, Directory Cards & Expandable Program Details
    ========================================================================== */
 
 .pillar-list {
   display: grid;
-  gap: 32px;
+  gap: 28px;
 }
 
 .pillar-row {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: 340px 1fr;
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -1188,7 +1431,7 @@ select:focus-visible {
 
 .pillar-row-media {
   position: relative;
-  min-height: 240px;
+  min-height: 230px;
   background-color: #e6eae1;
 }
 
@@ -1201,19 +1444,19 @@ select:focus-visible {
 }
 
 .pillar-row-body {
-  padding: 34px 38px;
+  padding: 32px 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 .pillar-row-body h2 {
-  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
   margin-bottom: 12px;
 }
 
 .pillar-row-body p {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   font-size: 0.98rem;
 }
 
@@ -1223,11 +1466,15 @@ select:focus-visible {
   gap: 22px;
 }
 
+.program-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .program-card {
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 30px 26px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
   transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
@@ -1243,35 +1490,81 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 18px;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 
 .program-tag {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--forest);
-  background-color: #edf3e4;
+  background-color: #ebf2e1;
   padding: 4px 10px;
   border-radius: 999px;
 }
 
 .program-card h3 {
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   margin-bottom: 10px;
 }
 
-.program-card p {
+.program-card > p {
   font-size: 0.95rem;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
+}
+
+.program-details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-bottom: 18px;
+}
+
+.program-details summary {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--forest);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.program-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.program-details summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--leaf-text);
+}
+
+.program-details[open] summary::after {
+  content: "−";
+}
+
+.program-specs {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.program-specs strong {
+  color: var(--ink);
 }
 
 /* ==========================================================================
-   Events Page
+   Events Page & Reusable Event Cards
    ========================================================================== */
 
 .feature-event {
@@ -1299,7 +1592,7 @@ select:focus-visible {
 }
 
 .feature-event-body {
-  padding: 48px 46px;
+  padding: 44px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1311,14 +1604,14 @@ select:focus-visible {
 
 .feature-event-body h2 {
   color: #ffffff;
-  font-size: clamp(1.85rem, 3vw, 2.7rem);
-  margin-bottom: 16px;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  margin-bottom: 14px;
 }
 
 .feature-event-body p {
-  color: rgba(255, 255, 255, 0.86);
-  margin-bottom: 26px;
-  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.89);
+  margin-bottom: 22px;
+  font-size: 0.99rem;
 }
 
 .event-facts {
@@ -1326,14 +1619,14 @@ select:focus-visible {
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   padding: 18px 0;
-  margin-bottom: 26px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .event-facts span {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--wave-light);
@@ -1342,8 +1635,51 @@ select:focus-visible {
 }
 
 .event-facts strong {
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   color: #ffffff;
+}
+
+.event-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 320px 1fr;
+}
+
+.event-card-media {
+  position: relative;
+  min-height: 240px;
+  background-color: #e6eae1;
+}
+
+.event-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.event-card-body {
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.event-card-meta strong {
+  color: var(--ink);
 }
 
 /* ==========================================================================
@@ -1370,7 +1706,7 @@ select:focus-visible {
 .book-cover {
   height: 210px;
   border-radius: 6px 14px 14px 6px;
-  border-left: 8px solid rgba(0, 0, 0, 0.18);
+  border-left: 8px solid rgba(0, 0, 0, 0.2);
   padding: 22px 20px;
   color: #ffffff;
   display: flex;
@@ -1384,7 +1720,7 @@ select:focus-visible {
 }
 
 .book-cover.cover-ochre {
-  background: linear-gradient(145deg, #c98a25 0%, #9b6412 100%);
+  background: linear-gradient(145deg, #b87c1e 0%, #8a560b 100%);
 }
 
 .book-cover.cover-terracotta {
@@ -1395,7 +1731,7 @@ select:focus-visible {
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.85;
+  opacity: 0.9;
   font-weight: 600;
 }
 
@@ -1406,7 +1742,7 @@ select:focus-visible {
 }
 
 .book-item h3 {
-  font-size: 1.35rem;
+  font-size: 1.34rem;
   margin-bottom: 6px;
 }
 
@@ -1415,20 +1751,20 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Gallery Page & Clean Lightbox
+   Gallery Page & Accessible Lightbox
    ========================================================================== */
 
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
 }
 
 .filter-btn {
   padding: 9px 18px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   background-color: var(--surface);
   color: var(--ink);
   font-size: 0.9rem;
@@ -1505,25 +1841,23 @@ select:focus-visible {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--leaf);
+  color: var(--leaf-text);
   margin-bottom: 4px;
 }
 
 .gallery-caption strong {
   display: block;
   font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   color: var(--forest);
   line-height: 1.3;
 }
-
-/* Lightbox Overlay */
 
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background-color: rgba(5, 25, 13, 0.9);
+  background-color: rgba(5, 25, 13, 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1576,8 +1910,8 @@ select:focus-visible {
 }
 
 .lightbox-btn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--cream);
@@ -1594,7 +1928,7 @@ select:focus-visible {
 }
 
 /* ==========================================================================
-   Get Involved, Donate & Contact Forms
+   Forms, Validation, FAQ Accordions & Legal / Policy Prose
    ========================================================================== */
 
 .engage-grid {
@@ -1607,7 +1941,7 @@ select:focus-visible {
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
-  padding: 32px 28px;
+  padding: 30px 26px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1615,12 +1949,12 @@ select:focus-visible {
 }
 
 .engage-card h3 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
 }
 
 .engage-card p {
-  font-size: 0.96rem;
-  margin-bottom: 12px;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
 }
 
 .engage-card .btn {
@@ -1630,8 +1964,8 @@ select:focus-visible {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.15fr;
-  gap: 52px;
+  grid-template-columns: 0.92fr 1.18fr;
+  gap: 44px;
   align-items: start;
 }
 
@@ -1639,7 +1973,7 @@ select:focus-visible {
   background-color: var(--forest);
   color: #ffffff;
   border-radius: 18px;
-  padding: 40px 36px;
+  padding: 38px 34px;
 }
 
 .contact-panel .eyebrow {
@@ -1648,18 +1982,18 @@ select:focus-visible {
 
 .contact-panel h2 {
   color: #ffffff;
-  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.7rem, 2.7vw, 2.3rem);
   margin-bottom: 14px;
 }
 
 .contact-panel > p {
-  color: rgba(255, 255, 255, 0.84);
-  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 26px;
 }
 
 .contact-list {
   display: grid;
-  gap: 20px;
+  gap: 18px;
 }
 
 .contact-item span {
@@ -1675,7 +2009,7 @@ select:focus-visible {
 .contact-item a,
 .contact-item div {
   color: #ffffff;
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 
 .contact-item a:hover {
@@ -1687,12 +2021,18 @@ select:focus-visible {
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 36px;
+  padding: 34px;
   box-shadow: var(--shadow-sm);
 }
 
+.form-card h2,
 .form-card h3 {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
+  margin-bottom: 8px;
+}
+
+.form-intro {
+  font-size: 0.93rem;
   margin-bottom: 22px;
 }
 
@@ -1721,7 +2061,7 @@ select:focus-visible {
   width: 100%;
   padding: 11px 13px;
   border-radius: 9px;
-  border: 1px solid #cbd3c8;
+  border: 1.5px solid #c5cec2;
   background-color: #fcfbf7;
   color: var(--ink);
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -1734,61 +2074,248 @@ select:focus-visible {
   background-color: #ffffff;
 }
 
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+
 .field textarea {
-  min-height: 120px;
+  min-height: 116px;
   resize: vertical;
 }
 
-.form-note {
-  font-size: 0.84rem;
-  color: var(--muted);
-  margin-top: 10px;
+.field-error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--error);
+  min-height: 1.1em;
 }
 
-/* Donate Impact Cards */
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--forest);
+  flex-shrink: 0;
+}
+
+.checkbox-field a {
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-status {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  display: none;
+}
+
+.form-status.is-visible {
+  display: block;
+}
+
+.form-status.is-info {
+  background-color: var(--info-bg);
+  border: 1px solid #c9dbb4;
+  color: var(--forest);
+}
+
+.form-status.is-success {
+  background-color: var(--success-bg);
+  border: 1px solid #b5d6be;
+  color: var(--success);
+}
+
+.form-status.is-error {
+  background-color: var(--error-bg);
+  border: 1px solid #ecc4c5;
+  color: var(--error);
+}
+
+.form-status a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-note {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* FAQ Accordion */
+
+.faq-list {
+  display: grid;
+  gap: 14px;
+  max-width: 880px;
+}
+
+.faq-item {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.faq-item summary {
+  padding: 20px 24px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--leaf-text);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-answer {
+  padding: 0 24px 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.faq-answer p {
+  font-size: 0.96rem;
+  margin-bottom: 10px;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer a {
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Policy / Legal / Prose Layout */
+
+.prose {
+  max-width: 820px;
+}
+
+.prose h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  margin-top: 38px;
+  margin-bottom: 12px;
+}
+
+.prose h2:first-of-type {
+  margin-top: 0;
+}
+
+.prose p {
+  font-size: 1rem;
+  margin-bottom: 14px;
+}
+
+.prose ul {
+  margin: 0 0 18px;
+  padding-left: 22px;
+  color: var(--muted);
+  display: grid;
+  gap: 8px;
+}
+
+.prose a {
+  color: var(--forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Impact / Donate Grids */
 
 .impact-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 22px;
 }
 
 .impact-item {
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 26px;
+  padding: 28px 26px;
 }
 
 .impact-item h3 {
-  font-size: 1.28rem;
+  font-size: 1.3rem;
   margin-bottom: 8px;
 }
 
 .impact-item p {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
 }
 
 /* ==========================================================================
-   Structured Footer
+   Structured Footer (Consistent Across Every Page)
    ========================================================================== */
 
 .site-footer {
   background-color: var(--forest-deep);
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.85);
   padding: 64px 0 32px;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-  gap: 40px;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1.2fr;
+  gap: 38px;
   padding-bottom: 42px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .footer-brand .brand-name {
   color: #ffffff;
+}
+
+.footer-brand .brand-sub {
+  color: var(--wave-light);
 }
 
 .footer-brand .brand-divider {
@@ -1796,7 +2323,7 @@ select:focus-visible {
 }
 
 .footer-brand p {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 0.92rem;
   margin-top: 16px;
   max-width: 310px;
@@ -1817,12 +2344,12 @@ select:focus-visible {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 9px;
 }
 
 .footer-col a {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.91rem;
+  color: rgba(255, 255, 255, 0.84);
   transition: color 0.18s ease;
 }
 
@@ -1833,8 +2360,8 @@ select:focus-visible {
 }
 
 .footer-col li {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.91rem;
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .footer-bottom {
@@ -1845,11 +2372,17 @@ select:focus-visible {
   gap: 16px;
   flex-wrap: wrap;
   font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
 }
 
 .footer-bottom a {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-bottom a:hover {
@@ -1858,15 +2391,14 @@ select:focus-visible {
 
 /* ==========================================================================
    Progressive Scroll-Reveal Animations
-   Smoothly fades and glides content & photos into place as the user scrolls
    ========================================================================== */
 
 html.reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(26px);
   transition:
-    opacity 0.72s var(--ease-out),
-    transform 0.72s var(--ease-out);
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
   will-change: opacity, transform;
 }
 
@@ -1876,10 +2408,10 @@ html.reveal-ready [data-reveal="fade"] {
 
 html.reveal-ready [data-reveal="media"] {
   opacity: 0;
-  transform: translateY(22px) scale(0.985);
+  transform: translateY(20px) scale(0.985);
   transition:
-    opacity 0.85s var(--ease-out),
-    transform 0.85s var(--ease-out);
+    opacity 0.82s var(--ease-out),
+    transform 0.82s var(--ease-out);
 }
 
 html.reveal-ready [data-reveal].is-visible {
@@ -1888,44 +2420,41 @@ html.reveal-ready [data-reveal].is-visible {
 }
 
 html.reveal-ready [data-delay="1"] {
-  transition-delay: 90ms;
+  transition-delay: 85ms;
 }
 
 html.reveal-ready [data-delay="2"] {
-  transition-delay: 180ms;
+  transition-delay: 170ms;
 }
 
 html.reveal-ready [data-delay="3"] {
-  transition-delay: 270ms;
+  transition-delay: 255ms;
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Tablet & Phone)
+   Responsive Breakpoints (Laptop, Tablet & Phone)
    ========================================================================== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1120px) {
   .desktop-nav {
-    gap: 18px;
+    gap: 14px;
   }
 
   .nav-link {
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
 
-  .home-hero-media {
-    width: 58%;
+  .btn-donate {
+    padding: 8px 18px;
+    font-size: 0.93rem;
   }
 
-  .pillar-row {
-    grid-template-columns: 300px 1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
+  .highlight-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
   .desktop-nav {
     display: none;
   }
@@ -1934,27 +2463,51 @@ html.reveal-ready [data-delay="3"] {
     display: inline-flex;
   }
 
+  .home-hero-media {
+    width: 55%;
+  }
+
+  .mission-band-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .spark-grid,
   .program-grid,
   .values-grid,
   .book-showcase,
   .gallery-grid,
   .engage-grid,
-  .highlight-strip {
+  .highlight-strip.cols-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .split-grid,
   .feature-event,
-  .contact-grid {
+  .contact-grid,
+  .newsletter-card {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .event-card,
+  .pillar-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-row-media,
+  .event-card-media {
+    min-height: 220px;
   }
 
   .cta-band {
     flex-direction: column;
     align-items: flex-start;
-    padding: 40px 34px;
+    padding: 38px 32px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -1977,7 +2530,7 @@ html.reveal-ready [data-delay="3"] {
   }
 
   .brand-name {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
   }
 
   .brand-sub {
@@ -1985,11 +2538,10 @@ html.reveal-ready [data-delay="3"] {
     letter-spacing: 0.2em;
   }
 
-  /* Stack home hero cleanly on phones: crisp copy above full-width Dallas youth photo */
   .home-hero-inner {
     min-height: auto;
-    padding-top: 34px;
-    padding-bottom: 28px;
+    padding-top: 32px;
+    padding-bottom: 26px;
   }
 
   .home-hero-copy {
@@ -2003,11 +2555,7 @@ html.reveal-ready [data-delay="3"] {
   }
 
   .home-hero-media::before {
-    background: linear-gradient(
-      180deg,
-      #f9f5eb 0%,
-      rgba(249, 245, 235, 0) 24%
-    );
+    background: linear-gradient(180deg, #f9f5eb 0%, rgba(249, 245, 235, 0) 24%);
   }
 
   .hero-waves svg {
@@ -2015,67 +2563,65 @@ html.reveal-ready [data-delay="3"] {
   }
 
   .section {
-    padding: 56px 0;
+    padding: 54px 0;
   }
 
   .page-hero {
-    padding: 44px 0 38px;
+    padding: 40px 0 36px;
   }
 
   .section-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
   }
 
   .spark-grid,
   .program-grid,
+  .program-grid.cols-2,
   .values-grid,
   .book-showcase,
   .gallery-grid,
   .engage-grid,
   .highlight-strip,
+  .highlight-strip.cols-3,
   .impact-grid {
     grid-template-columns: 1fr;
     gap: 18px;
   }
 
-  .pillar-row {
-    grid-template-columns: 1fr;
-  }
-
-  .pillar-row-media {
-    min-height: 210px;
-  }
-
-  .pillar-row-body {
-    padding: 26px 22px;
+  .pillar-row-body,
+  .event-card-body {
+    padding: 24px 20px;
   }
 
   .feature-event-media {
-    min-height: 250px;
+    min-height: 245px;
   }
 
   .feature-event-body {
-    padding: 32px 24px;
+    padding: 30px 22px;
   }
 
   .event-facts {
     grid-template-columns: 1fr;
   }
 
-  .founder-card {
-    padding: 26px 22px;
-  }
-
+  .founder-card,
+  .vision-box,
+  .newsletter-card,
   .contact-panel,
   .form-card {
-    padding: 26px 22px;
+    padding: 26px 20px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .newsletter-row {
+    flex-direction: column;
   }
 
   .footer-grid {
@@ -2098,7 +2644,7 @@ html.reveal-ready [data-delay="3"] {
   }
 
   .spark-burst {
-    right: -20px;
+    right: -18px;
     width: 22px;
     height: 22px;
   }

@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Support Youths at Heart Corporation in Dallas–Fort Worth. Learn how your generosity sustains youth workshops, cultural programs, and community gatherings.">
+  <meta name="description" content="Learn how to support Youths at Heart Corporation's youth programs, literacy initiatives, cultural showcases, and community gatherings in Dallas–Fort Worth.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#083b1e">
-  <title>Donate | Youths at Heart Corporation</title>
+  <title>Support Youths at Heart Corporation</title>
+  <link rel="canonical" href="https://amadipromise16.github.io/youthsatheart/donate.html">
+  <meta property="og:site_name" content="Youths at Heart Corporation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Support Youths at Heart Corporation">
+  <meta property="og:description" content="Learn how your generosity can help sustain youth workshops, literacy resources, cultural showcases, and annual recognition events.">
+  <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/donate.html">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/hero-home.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support Youths at Heart Corporation">
+  <meta name="twitter:description" content="Ways to support youth programs, literacy activities, and cultural events in Dallas–Fort Worth.">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/hero-home.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="topbar">
     <div class="wrap">
@@ -23,7 +35,9 @@
         </svg>
         Dallas–Fort Worth, Texas
       </span>
-      <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      <div class="topbar-links">
+        <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      </div>
     </div>
   </div>
 
@@ -47,7 +61,20 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="about.html">About us</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown-trigger" href="about.html">
+            About Us
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html">Our Story &amp; Mission</a>
+            <a href="impact.html">Impact &amp; Goals</a>
+            <a href="safeguarding.html">Child Safeguarding</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <a class="nav-link nav-dropdown-trigger" href="programs.html">
             Programs
@@ -55,17 +82,19 @@
               <path d="M5 7.5L10 12.5L15 7.5"/>
             </svg>
           </a>
-          <div class="nav-dropdown-menu" role="menu">
-            <a href="programs.html" role="menuitem">All Programs</a>
-            <a href="programs.html#culture" role="menuitem">Culture &amp; Heritage</a>
-            <a href="programs.html#faith" role="menuitem">Faith &amp; Reading</a>
-            <a href="programs.html#creativity" role="menuitem">Creativity &amp; Arts</a>
+          <div class="nav-dropdown-menu">
+            <a href="programs.html">All Programs</a>
+            <a href="programs.html#culture">Culture &amp; Heritage</a>
+            <a href="programs.html#faith">Faith &amp; Character</a>
+            <a href="programs.html#creativity">Creativity &amp; Arts</a>
+            <a href="programs.html#register">Register Your Interest</a>
           </div>
         </div>
         <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="book-club.html">Book club</a>
+        <a class="nav-link" href="book-club.html">Book Club</a>
         <a class="nav-link" href="gallery.html">Gallery</a>
-        <a class="nav-link" href="get-involved.html">Get involved</a>
+        <a class="nav-link" href="get-involved.html">Get Involved</a>
+        <a class="nav-link" href="contact.html">Contact</a>
         <a class="btn-donate" href="donate.html" aria-current="page">Donate</a>
       </nav>
 
@@ -89,79 +118,101 @@
         </svg>
       </button>
     </div>
-    <nav class="drawer-links">
+    <nav class="drawer-links" aria-label="Mobile pages">
       <a href="index.html">Home</a>
-      <a href="about.html">About us</a>
+      <a href="about.html">About Us</a>
+      <a href="impact.html">Our Impact</a>
       <a href="programs.html">Programs</a>
       <a href="events.html">Events</a>
-      <a href="book-club.html">Book club</a>
+      <a href="book-club.html">Book Club</a>
       <a href="gallery.html">Gallery</a>
-      <a href="get-involved.html">Get involved</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
+    <div class="drawer-divider" aria-hidden="true"></div>
+    <div class="drawer-sublinks">
+      <a href="faq.html">FAQ</a>
+      <a href="safeguarding.html">Child Safeguarding</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
     <div class="drawer-cta">
       <a class="btn-donate" href="donate.html" aria-current="page">Donate</a>
     </div>
   </aside>
 
   <main id="main">
+    <!-- 1. Why Support Us -->
     <section class="page-hero">
       <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Donate</span>
+        </nav>
         <div class="page-hero-inner" data-reveal="fade">
-          <div class="eyebrow">Give with purpose</div>
-          <h1>Support Youths at Heart.</h1>
-          <p>Your generosity sustains youth workshops, cultural showcases, faith-based mentorship, and community gatherings across Dallas–Fort Worth.</p>
+          <div class="eyebrow">Why support us</div>
+          <h1>Support Youths at Heart Corporation.</h1>
+          <p>Community generosity helps Youths at Heart Corporation provide encouraging spaces where young people in Dallas–Fort Worth celebrate their cultural roots, explore creative talents, build literacy skills, and grow with purpose.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-white">
+    <!-- 2. How Contributions May Help & 5. Program Support -->
+    <section class="section section-white" aria-labelledby="help-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">Where support goes</div>
-            <h2>Investing directly in young people.</h2>
+            <div class="eyebrow">Program support</div>
+            <h2 id="help-heading">How contributions may help.</h2>
           </div>
-          <p>Contributions help keep programs welcoming, purposeful, and accessible for Nigerian and African-American youth and their families.</p>
+          <p>Supporters can direct inquiries toward general community support or specific Youths at Heart program areas.</p>
         </div>
 
         <div class="impact-grid">
           <article class="impact-item" data-reveal data-delay="1">
             <span class="card-index">01</span>
-            <h3>Creative arts &amp; youth workshops</h3>
-            <p>Supports rehearsals, visual arts supplies, vocal coaching, and safe gathering spaces where young people refine their talents.</p>
+            <h3>Youth workshops &amp; performing arts</h3>
+            <p>Helps sustain music, singing, dance rehearsals, and safe community spaces where young people refine their gifts.</p>
           </article>
 
           <article class="impact-item" data-reveal data-delay="2">
             <span class="card-index">02</span>
             <h3>Cultural heritage showcases</h3>
-            <p>Funds traditional attire, performance staging, and family-centered community celebrations honoring African and American roots.</p>
+            <p>Supports cultural performances, community staging, and welcoming family events celebrating African and American traditions.</p>
           </article>
 
           <article class="impact-item" data-reveal data-delay="1">
             <span class="card-index">03</span>
             <h3>Book club &amp; literacy resources</h3>
-            <p>Helps put inspiring books and spelling challenge materials directly into the hands of young readers.</p>
+            <p>Assists with reading materials, spelling and word challenges, and educational encouragement for growing readers.</p>
           </article>
 
           <article class="impact-item" data-reveal data-delay="2">
             <span class="card-index">04</span>
             <h3>Annual Youth Award Dinner &amp; Forum</h3>
-            <p>Sustains our annual recognition dinner honoring health contributions and encouraging students exploring medical careers.</p>
+            <p>Helps sustain our signature community gathering honoring health contributions and encouraging students considering medical careers.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-cream" id="contact">
+    <!-- 3. Donation Options & 4. Corporate Sponsorship -->
+    <section class="section section-cream" id="sponsorship" aria-labelledby="options-heading">
       <div class="wrap">
+        <div class="notice-box" data-reveal>
+          <strong>Online Payment Processing Notice</strong>
+          <p>A verified online payment gateway is not currently integrated on this website, and this site never collects credit card or bank account details directly. Please contact Youths at Heart Corporation directly using the verified options below to confirm the organization's preferred donation methods.</p>
+        </div>
+
         <div class="contact-grid">
           <div class="contact-panel" data-reveal>
-            <div class="eyebrow">Ways to give</div>
-            <h2>Connect directly for verified giving methods.</h2>
-            <p>To ensure every contribution reaches Youths at Heart Corporation safely through the organization's preferred method, contact our Dallas office directly by phone, mail, or email.</p>
+            <div class="eyebrow" id="options-heading">Donation options &amp; sponsorship</div>
+            <h2>Connect directly for verified giving details.</h2>
+            <p>Individuals, families, churches, and corporate sponsors can reach our Dallas office to confirm preferred contribution methods, event sponsorship opportunities, or in-kind support.</p>
             <div class="contact-list">
               <div class="contact-item">
-                <span>Call our office</span>
+                <span>Call</span>
                 <a href="tel:+14693640694">469-364-0694</a>
               </div>
               <div class="contact-item">
@@ -169,43 +220,113 @@
                 <a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a>
               </div>
               <div class="contact-item">
-                <span>Mailing address</span>
+                <span>Mailing Address</span>
                 <div>Youths at Heart Corporation<br>P.O. Box 550221<br>Dallas, TX 75355-0221</div>
+              </div>
+              <div class="contact-item">
+                <span>Corporate &amp; Community Sponsorship</span>
+                <div>Businesses and organizations interested in sponsoring youth literacy or the Annual Youth Award Dinner &amp; Forum are invited to send an inquiry using the form.</div>
               </div>
             </div>
           </div>
 
-          <form class="form-card" id="contact-form" data-reveal data-delay="1">
-            <h3>Request donation information</h3>
+          <form class="form-card" data-managed-form="donation-inquiry" data-email-subject="Donation Information Inquiry" novalidate data-reveal data-delay="1">
+            <h3>Donation &amp; Sponsorship Inquiry</h3>
+            <p class="form-intro">Request preferred giving methods or sponsorship information directly from Youths at Heart Corporation. Do not enter credit card or banking information in this form.</p>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="don-hp">Leave blank</label>
+              <input id="don-hp" class="hp-input" name="website_url" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
             <div class="form-grid">
-              <label class="field">
-                Name
-                <input name="name" autocomplete="name" required placeholder="Your name">
-              </label>
-              <label class="field">
-                Email
-                <input name="email" type="email" autocomplete="email" required placeholder="Your email">
-              </label>
-              <label class="field full">
-                Giving focus
-                <select id="topic" name="topic">
-                  <option value="Donation information" selected>Donation information</option>
-                  <option value="Youth programs">Support youth programs</option>
-                  <option value="Annual Youth Award Dinner &amp; Forum">Sponsor Annual Youth Award Dinner</option>
-                  <option value="Book club">Support Book Club &amp; literacy</option>
-                  <option value="Community partnership">Corporate or church sponsorship</option>
-                </select>
-              </label>
-              <label class="field full">
-                Message
-                <textarea name="message" required placeholder="Share how you would like to support Youths at Heart or request giving details."></textarea>
-              </label>
+              <div class="field">
+                <label for="don-name">Full name *</label>
+                <input id="don-name" name="name" autocomplete="name" required placeholder="Your full name" aria-describedby="don-name-err">
+                <span class="field-error" id="don-name-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="don-email">Email address *</label>
+                <input id="don-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="don-email-err">
+                <span class="field-error" id="don-email-err" aria-live="polite"></span>
+              </div>
+
               <div class="field full">
-                <button class="btn btn-leaf" type="submit">Open giving email draft</button>
-                <p class="form-note">Opens your email app with your inquiry ready to send directly to info@youthsatheart.org.</p>
+                <label for="don-focus">Area of support</label>
+                <select id="don-focus" name="topic" data-prefill="topic">
+                  <option value="Donation information">General organizational support</option>
+                  <option value="Youth programs support">Youth workshops &amp; cultural programs</option>
+                  <option value="Book club support">Youth Book Club &amp; literacy resources</option>
+                  <option value="Annual Youth Award Dinner sponsorship">Annual Youth Award Dinner &amp; Forum sponsorship</option>
+                  <option value="Corporate or church sponsorship">Corporate, church, or civic sponsorship</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="don-msg">Message *</label>
+                <textarea id="don-msg" name="message" required placeholder="Ask about preferred donation methods, sponsorship levels, or receipt documentation." aria-describedby="don-msg-err"></textarea>
+                <span class="field-error" id="don-msg-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <label class="checkbox-field">
+                  <input type="checkbox" name="consent" required aria-describedby="don-consent-err">
+                  <span>I have reviewed the <a href="privacy.html">Privacy Policy</a> and understand that this form sends a giving inquiry rather than processing an online payment. *</span>
+                </label>
+                <span class="field-error" id="don-consent-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <button class="btn btn-leaf" type="submit">Request Donation Details</button>
+                <p class="form-note">Opens a pre-filled email draft to info@youthsatheart.org unless an external form processor is connected. Never share payment card numbers via email.</p>
+                <div class="form-status" role="status" aria-live="polite"></div>
               </div>
             </div>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Donor FAQs & 7. Financial Transparency -->
+    <section class="section section-white" aria-labelledby="donor-faq-heading">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Transparency &amp; questions</div>
+            <h2 id="donor-faq-heading">Donor FAQs &amp; stewardship.</h2>
+          </div>
+          <p>Clear, honest answers for individual supporters and organizational sponsors.</p>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item">
+            <summary>Are contributions to Youths at Heart Corporation tax-deductible?</summary>
+            <div class="faq-answer">
+              <p>Please contact Youths at Heart Corporation directly at <a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a> or <a href="tel:+14693640694">469-364-0694</a> to confirm current organizational tax-exempt registration status and applicable receipt documentation before making a contribution, and consult your tax advisor regarding deductibility.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why is there no credit card form on this page?</summary>
+            <div class="faq-answer">
+              <p>To protect donor security, Youths at Heart Corporation will only accept online card payments through a verified, PCI-compliant third-party payment processor once configured. Until an approved payment processor is connected, we welcome direct inquiries so donors can confirm official giving methods safely.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can I learn about financial transparency and annual updates?</summary>
+            <div class="faq-answer">
+              <p>Youths at Heart Corporation values responsible stewardship of community trust. Public financial summaries or annual reports are not yet published on this website; supporters are welcome to contact the organization directly with stewardship questions or check our <a href="impact.html">Impact &amp; Goals</a> page for future updates.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I support Youths at Heart in ways other than financial gifts?</summary>
+            <div class="faq-answer">
+              <p>Yes. Volunteering time, mentoring young people, sharing venue space, or partnering through a school, church, or local business makes a tremendous difference. Visit our <a href="get-involved.html">Get Involved</a> page to explore options.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -230,26 +351,32 @@
               <span class="brand-sub">Corporation</span>
             </span>
           </a>
-          <p>A Dallas–Fort Worth nonprofit nurturing Nigerian and African-American youth through faith, heritage, learning, and creative expression.</p>
+          <p>Rooted in culture. Rising with purpose. Empowering young people in Dallas–Fort Worth through heritage, faith, literacy, creativity, and mentorship.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Organization</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="impact.html">Impact &amp; Goals</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="book-club.html">Book Club</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Community</h4>
+          <h4>Community &amp; Policies</h4>
           <ul>
-            <li><a href="book-club.html">Book club</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="safeguarding.html">Child Safeguarding</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
 
@@ -259,13 +386,19 @@
             <li><a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a></li>
             <li><a href="tel:+14693640694">469-364-0694</a></li>
             <li>P.O. Box 550221<br>Dallas, TX 75355-0221</li>
+            <li>Service area: Dallas–Fort Worth, TX</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Youths at Heart Corporation. All rights reserved.</span>
-        <a href="#main">Back to top</a>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="safeguarding.html">Child Safeguarding</a>
+          <a href="#main">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>

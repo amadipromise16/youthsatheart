@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Youths at Heart Corporation programs across culture, faith, and creativity: dance, music, Bible reading, cultural performance, pageants, and literacy.">
+  <meta name="description" content="Explore Youths at Heart Corporation youth development programs in Dallas–Fort Worth: dance, music, Bible reading, cultural performance, beauty pageant, spelling and literacy, and Book Club.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#083b1e">
-  <title>Programs | Youths at Heart Corporation</title>
+  <title>Youth Development Programs | Youths at Heart Corporation</title>
+  <link rel="canonical" href="https://amadipromise16.github.io/youthsatheart/programs.html">
+  <meta property="og:site_name" content="Youths at Heart Corporation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youth Development Programs | Youths at Heart Corporation">
+  <meta property="og:description" content="Explore cultural heritage, music and performing arts, faith and reading, literacy, Book Club, and youth recognition programs.">
+  <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/programs.html">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/spark-creativity.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Youth Development Programs | Youths at Heart Corporation">
+  <meta name="twitter:description" content="Programs across cultural heritage, music, dance, faith, literacy, and youth recognition in Dallas–Fort Worth.">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/spark-creativity.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="topbar">
     <div class="wrap">
@@ -23,7 +35,9 @@
         </svg>
         Dallas–Fort Worth, Texas
       </span>
-      <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      <div class="topbar-links">
+        <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      </div>
     </div>
   </div>
 
@@ -47,7 +61,20 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="about.html">About us</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown-trigger" href="about.html">
+            About Us
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html">Our Story &amp; Mission</a>
+            <a href="impact.html">Impact &amp; Goals</a>
+            <a href="safeguarding.html">Child Safeguarding</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <a class="nav-link nav-dropdown-trigger" href="programs.html" aria-current="page">
             Programs
@@ -55,17 +82,19 @@
               <path d="M5 7.5L10 12.5L15 7.5"/>
             </svg>
           </a>
-          <div class="nav-dropdown-menu" role="menu">
-            <a href="programs.html" role="menuitem">All Programs</a>
-            <a href="programs.html#culture" role="menuitem">Culture &amp; Heritage</a>
-            <a href="programs.html#faith" role="menuitem">Faith &amp; Reading</a>
-            <a href="programs.html#creativity" role="menuitem">Creativity &amp; Arts</a>
+          <div class="nav-dropdown-menu">
+            <a href="programs.html" aria-current="page">All Programs</a>
+            <a href="programs.html#culture">Culture &amp; Heritage</a>
+            <a href="programs.html#faith">Faith &amp; Character</a>
+            <a href="programs.html#creativity">Creativity &amp; Arts</a>
+            <a href="programs.html#register">Register Your Interest</a>
           </div>
         </div>
         <a class="nav-link" href="events.html">Events</a>
-        <a class="nav-link" href="book-club.html">Book club</a>
+        <a class="nav-link" href="book-club.html">Book Club</a>
         <a class="nav-link" href="gallery.html">Gallery</a>
-        <a class="nav-link" href="get-involved.html">Get involved</a>
+        <a class="nav-link" href="get-involved.html">Get Involved</a>
+        <a class="nav-link" href="contact.html">Contact</a>
         <a class="btn-donate" href="donate.html">Donate</a>
       </nav>
 
@@ -89,15 +118,24 @@
         </svg>
       </button>
     </div>
-    <nav class="drawer-links">
+    <nav class="drawer-links" aria-label="Mobile pages">
       <a href="index.html">Home</a>
-      <a href="about.html">About us</a>
+      <a href="about.html">About Us</a>
+      <a href="impact.html">Our Impact</a>
       <a href="programs.html" aria-current="page">Programs</a>
       <a href="events.html">Events</a>
-      <a href="book-club.html">Book club</a>
+      <a href="book-club.html">Book Club</a>
       <a href="gallery.html">Gallery</a>
-      <a href="get-involved.html">Get involved</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
+    <div class="drawer-divider" aria-hidden="true"></div>
+    <div class="drawer-sublinks">
+      <a href="faq.html">FAQ</a>
+      <a href="safeguarding.html">Child Safeguarding</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
     <div class="drawer-cta">
       <a class="btn-donate" href="donate.html">Donate</a>
     </div>
@@ -106,36 +144,45 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Programs</span>
+        </nav>
         <div class="page-hero-inner" data-reveal="fade">
-          <div class="eyebrow">Our programs</div>
+          <div class="eyebrow">Youth development programs</div>
           <h1>Find your spark.</h1>
-          <p>From the stage to the classroom, Youths at Heart creates supportive spaces for young people to discover their gifts, honor their heritage, and build lasting friendships.</p>
+          <p>From cultural performance and music to Bible reading, literacy, and youth recognition, our programs invite young people in Dallas–Fort Worth to explore their gifts and grow in confidence.</p>
+          <div class="hero-actions" style="margin-top: 22px;">
+            <a class="btn btn-primary" href="#register">Register Your Interest</a>
+            <a class="btn btn-outline" href="#directory">Browse Program Directory</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Three Pillars -->
-    <section class="section section-white">
+    <!-- Three Pillars Overview -->
+    <section class="section section-white" aria-labelledby="pillars-overview-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">Three core pillars</div>
-            <h2>How we nurture young leaders.</h2>
+            <div class="eyebrow">Program pillars</div>
+            <h2 id="pillars-overview-heading">Three foundations for youth growth.</h2>
           </div>
-          <p>Every Youths at Heart program grows out of three interconnected pillars: Culture, Faith, and Creativity.</p>
+          <p>Every activity connects back to Culture &amp; Heritage, Faith &amp; Character, and Creativity &amp; Talent Development.</p>
         </div>
 
         <div class="pillar-list">
           <article class="pillar-row" id="culture" data-reveal="media">
             <div class="pillar-row-media">
-              <img src="assets/spark-culture.webp" alt="Young Nigerian-American women celebrating cultural heritage" loading="lazy">
+              <img src="assets/spark-culture.webp" alt="Young Nigerian-American women celebrating heritage in traditional attire and coral beads" loading="lazy">
             </div>
             <div class="pillar-row-body">
-              <div class="eyebrow">Pillar 01 · Culture</div>
-              <h2>Culture &amp; Heritage</h2>
-              <p>We keep African and American traditions vibrant through cultural performances, traditional dance, and pageants that celebrate dignity, intelligence, and pride in one's roots.</p>
-              <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-                Ask about cultural programs
+              <div class="eyebrow">Category · Cultural Heritage</div>
+              <h2>Cultural Heritage &amp; Identity</h2>
+              <p>Through cultural dance, performances, and pageant mentorship, young people explore and celebrate African and American traditions—developing deep pride in their heritage and meaningful belonging within the community.</p>
+              <a class="inline-link" href="#program-culture">
+                See cultural programs below
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12m-5-5 5 5-5 5"/>
                 </svg>
@@ -145,14 +192,14 @@
 
           <article class="pillar-row" id="faith" data-reveal="media">
             <div class="pillar-row-media">
-              <img src="assets/spark-faith.webp" alt="Youth gathered in prayer and fellowship" loading="lazy">
+              <img src="assets/spark-faith.webp" alt="Youth gathered in prayer and faith-centered fellowship" loading="lazy">
             </div>
             <div class="pillar-row-body">
-              <div class="eyebrow">Pillar 02 · Faith</div>
-              <h2>Faith &amp; Character</h2>
-              <p>Guided Bible reading and peer mentorship help young people explore Scripture thoughtfully, build strong moral character, and walk forward with gratitude and purpose.</p>
-              <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-                Ask about faith &amp; reading sessions
+              <div class="eyebrow">Category · Faith &amp; Character</div>
+              <h2>Faith, Reading &amp; Positive Values</h2>
+              <p>Our Bible reading and character-building sessions give young people space to study Scripture, ask thoughtful questions, cultivate gratitude, and practice kindness and responsibility in everyday life.</p>
+              <a class="inline-link" href="#program-faith">
+                See faith &amp; reading details
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12m-5-5 5 5-5 5"/>
                 </svg>
@@ -162,14 +209,14 @@
 
           <article class="pillar-row" id="creativity" data-reveal="media">
             <div class="pillar-row-media">
-              <img src="assets/spark-creativity.webp" alt="Young artist painting in a creative workshop" loading="lazy">
+              <img src="assets/spark-creativity.webp" alt="Young artist painting on a canvas easel in a creative workshop" loading="lazy">
             </div>
             <div class="pillar-row-body">
-              <div class="eyebrow">Pillar 03 · Creativity</div>
-              <h2>Creativity, Arts &amp; Literacy</h2>
-              <p>Through music, vocal coaching, visual arts, contemporary dance, and spelling challenges, youth gain stage presence, clear communication skills, and creative confidence.</p>
-              <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-                Ask about creative workshops
+              <div class="eyebrow">Category · Creativity &amp; Literacy</div>
+              <h2>Music, Performing Arts &amp; Literacy</h2>
+              <p>Whether through singing, stage performance, book club conversations, or spelling and word challenges, youth strengthen creative expression, communication skills, and self-assurance.</p>
+              <a class="inline-link" href="#program-music">
+                See arts &amp; literacy programs
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12m-5-5 5 5-5 5"/>
                 </svg>
@@ -180,102 +227,207 @@
       </div>
     </section>
 
-    <!-- Full 6-Program Directory (Clean Typography — Zero Emojis) -->
-    <section class="section section-cream">
+    <!-- Full Program Directory -->
+    <section class="section section-cream" id="directory" aria-labelledby="directory-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
             <div class="eyebrow">Program directory</div>
-            <h2>Six ways youth participate.</h2>
+            <h2 id="directory-heading">Explore our programs in detail.</h2>
           </div>
-          <p>Contact us for seasonal schedules, age groups, and family registration details in Dallas–Fort Worth.</p>
+          <p>Select "Program details" on any card for purpose, activities, outcomes, and how parents or guardians can inquire about current Dallas–Fort Worth schedules.</p>
         </div>
 
-        <div class="program-grid">
-          <article class="program-card" data-reveal data-delay="1">
+        <div class="notice-box" data-reveal>
+          <strong>Schedule, Age Groups &amp; Participation Details</strong>
+          <p>Session schedules, locations, age groupings, and any participation details are confirmed directly with families by Youths at Heart Corporation. For youth under 18, please have a parent or legal guardian submit an inquiry below or call <a href="tel:+14693640694" style="text-decoration: underline;">469-364-0694</a>.</p>
+        </div>
+
+        <div class="program-grid cols-2">
+          <article class="program-card" id="program-dance" data-reveal data-delay="1">
             <div class="program-meta">
               <span class="card-index">01</span>
-              <span class="program-tag">Culture &amp; Movement</span>
+              <span class="program-tag">Cultural Heritage &amp; Movement</span>
             </div>
-            <h3>Dance &amp; movement</h3>
-            <p>Explore both modern and traditional Nigerian dance in a supportive environment that promotes fitness, rhythm, cultural connection, and confident self-expression.</p>
-            <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-              Inquire about dance
+            <h3>Dance &amp; Movement</h3>
+            <p>Explore both traditional Nigerian and contemporary dance in a welcoming, energetic setting that promotes rhythm, joy, fitness, and cultural connection.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Encourage confidence, physical wellness, and cultural expression through movement.</li>
+                <li><strong>Activities:</strong> Guided traditional Nigerian and modern dance practice, group choreography, and community showcases.</li>
+                <li><strong>Skills developed:</strong> Rhythm, coordination, teamwork, stage poise, and cultural appreciation.</li>
+                <li><strong>Age group, schedule &amp; fees:</strong> Contact us for current Dallas–Fort Worth session availability.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="#register" data-scroll-form="register">
+              Register interest in Dance &amp; Movement
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12m-5-5 5 5-5 5"/>
               </svg>
             </a>
           </article>
 
-          <article class="program-card" data-reveal data-delay="2">
+          <article class="program-card" id="program-music" data-reveal data-delay="2">
             <div class="program-meta">
               <span class="card-index">02</span>
-              <span class="program-tag">Creativity</span>
+              <span class="program-tag">Music &amp; Performing Arts</span>
             </div>
-            <h3>Music &amp; singing</h3>
-            <p>Voice training, choir groups, and open-mic opportunities help young people grow musically, develop stage presence, and share their gifts with confidence.</p>
-            <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-              Inquire about music
+            <h3>Music &amp; Singing</h3>
+            <p>Voice training, choir participation, and open-mic style opportunities that help young people grow musically and share their talents on stage.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Nurture vocal talent, musical creativity, and expressive confidence.</li>
+                <li><strong>Activities:</strong> Vocal guidance, group choir rehearsals, musical accompaniment, and youth performances.</li>
+                <li><strong>Skills developed:</strong> Vocal technique, active listening, collaboration, and public performance comfort.</li>
+                <li><strong>Age group, schedule &amp; fees:</strong> Contact us for current Dallas–Fort Worth session availability.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="#register" data-scroll-form="register">
+              Register interest in Music &amp; Singing
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12m-5-5 5 5-5 5"/>
               </svg>
             </a>
           </article>
 
-          <article class="program-card" data-reveal data-delay="3">
+          <article class="program-card" id="program-faith" data-reveal data-delay="1">
             <div class="program-meta">
               <span class="card-index">03</span>
-              <span class="program-tag">Faith</span>
+              <span class="program-tag">Faith &amp; Character</span>
             </div>
-            <h3>Faith &amp; reading</h3>
-            <p>Bible reading sessions help young people understand God's word, reflect on timeless wisdom, and apply biblical principles in everyday life.</p>
-            <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-              Inquire about faith &amp; reading
+            <h3>Faith &amp; Reading</h3>
+            <p>Supportive Bible reading sessions helping young people understand Scripture, grow in character, and apply positive biblical principles in daily life.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Strengthen faith, gratitude, ethical character, and thoughtful reflection.</li>
+                <li><strong>Activities:</strong> Guided Bible reading, group discussions, and faith-rooted encouragement.</li>
+                <li><strong>Skills developed:</strong> Moral discernment, empathy, reading comprehension, and respectful dialogue.</li>
+                <li><strong>Age group, schedule &amp; fees:</strong> Contact us for current session information.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="#register" data-scroll-form="register">
+              Register interest in Faith &amp; Reading
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12m-5-5 5 5-5 5"/>
               </svg>
             </a>
           </article>
 
-          <article class="program-card" data-reveal data-delay="1">
+          <article class="program-card" id="program-pageant" data-reveal data-delay="2">
             <div class="program-meta">
               <span class="card-index">04</span>
-              <span class="program-tag">Confidence</span>
+              <span class="program-tag">Confidence &amp; Pride</span>
             </div>
-            <h3>Beauty pageant</h3>
-            <p>Celebrate grace, intelligence, self-confidence, and purpose with a meaningful emphasis on inner beauty, leadership poise, and cultural pride.</p>
-            <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-              Inquire about pageants
+            <h3>Beauty Pageant</h3>
+            <p>Celebrates inner beauty, intelligence, grace, self-confidence, and cultural pride in a constructive, character-centered youth environment.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Affirm self-worth, poise, intelligence, and pride in cultural identity.</li>
+                <li><strong>Activities:</strong> Cultural presentation, public speaking preparation, confidence coaching, and community showcase.</li>
+                <li><strong>Skills developed:</strong> Poise, articulate speaking, self-respect, and cultural leadership.</li>
+                <li><strong>Age group, schedule &amp; fees:</strong> Contact us for upcoming pageant dates and eligibility guidelines.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="#register" data-scroll-form="register">
+              Register interest in Beauty Pageant
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12m-5-5 5 5-5 5"/>
               </svg>
             </a>
           </article>
 
-          <article class="program-card" data-reveal data-delay="2">
+          <article class="program-card" id="program-culture" data-reveal data-delay="1">
             <div class="program-meta">
               <span class="card-index">05</span>
-              <span class="program-tag">Heritage</span>
+              <span class="program-tag">Cultural Heritage</span>
             </div>
-            <h3>Cultural performance</h3>
-            <p>Discover and showcase cultural dances and storytelling from Africa and the United States, preserving cherished traditions and bringing families together.</p>
-            <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-              Inquire about performances
+            <h3>Cultural Performance</h3>
+            <p>Keeps African and American traditions alive through group performances that unite families, honor heritage, and enrich the wider community.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Preserve Nigerian and African-American heritage across generations through shared artistry.</li>
+                <li><strong>Activities:</strong> Traditional ensemble dances, cultural storytelling, and community event appearances.</li>
+                <li><strong>Skills developed:</strong> Cultural knowledge, ensemble coordination, pride of heritage, and community engagement.</li>
+                <li><strong>Age group, schedule &amp; fees:</strong> Contact us for rehearsal and community showcase schedules.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="#register" data-scroll-form="register">
+              Register interest in Cultural Performance
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12m-5-5 5 5-5 5"/>
               </svg>
             </a>
           </article>
 
-          <article class="program-card" data-reveal data-delay="3">
+          <article class="program-card" id="program-literacy" data-reveal data-delay="2">
             <div class="program-meta">
               <span class="card-index">06</span>
-              <span class="program-tag">Literacy</span>
+              <span class="program-tag">Spelling &amp; Literacy</span>
             </div>
-            <h3>Spelling &amp; literacy</h3>
-            <p>Spelling and word challenges encourage lifelong learning, sharper language skills, clear public speaking, and academic confidence.</p>
-            <a class="inline-link" href="get-involved.html?topic=Youth%20programs">
-              Inquire about literacy
+            <h3>Spelling &amp; Literacy</h3>
+            <p>Fun word challenges and literacy encouragement that strengthen vocabulary, language command, and confident communication.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Build strong foundational language skills and academic confidence.</li>
+                <li><strong>Activities:</strong> Spelling bees, word challenges, and supportive reading practice alongside our Book Club.</li>
+                <li><strong>Skills developed:</strong> Vocabulary growth, active focus, composure under pressure, and clear speech.</li>
+                <li><strong>Age group, schedule &amp; fees:</strong> Contact us for current session details.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="#register" data-scroll-form="register">
+              Register interest in Spelling &amp; Literacy
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="program-card" id="program-bookclub" data-reveal data-delay="1">
+            <div class="program-meta">
+              <span class="card-index">07</span>
+              <span class="program-tag">Youth Book Club</span>
+            </div>
+            <h3>Youth Book Club</h3>
+            <p>Encourages reading and family conversation through featured titles including <em>I Love Mum</em>, <em>I Love Dad</em>, and <em>Basic Things You Should Know</em>.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Cultivate a genuine love of books, curiosity, and family gratitude.</li>
+                <li><strong>Activities:</strong> Featured reading selections, family discussion prompts, and peer reading circles.</li>
+                <li><strong>More details:</strong> Visit the dedicated Book Club page for featured titles and parent resources.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="book-club.html">
+              Visit Youth Book Club page
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12m-5-5 5 5-5 5"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="program-card" id="program-recognition" data-reveal data-delay="2">
+            <div class="program-meta">
+              <span class="card-index">08</span>
+              <span class="program-tag">Youth Recognition &amp; Awards</span>
+            </div>
+            <h3>Annual Youth Award Dinner &amp; Forum</h3>
+            <p>Community recognition honoring contributions to human health in Dallas–Fort Worth while inspiring youth exploring medical and leadership pathways.</p>
+            <details class="program-details">
+              <summary>Program details</summary>
+              <ul class="program-specs">
+                <li><strong>Purpose:</strong> Recognize positive service and introduce young people to healthcare and civic role models.</li>
+                <li><strong>Activities:</strong> Recognition dinner, youth forum discussions, and community networking.</li>
+                <li><strong>More details:</strong> Visit our Events page for announcements and inquiry details.</li>
+              </ul>
+            </details>
+            <a class="inline-link" href="events.html">
+              Visit Events &amp; Recognition page
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 10h12m-5-5 5 5-5 5"/>
               </svg>
@@ -285,18 +437,99 @@
       </div>
     </section>
 
-    <section class="section section-white">
+    <!-- Parent / Legal Guardian Program Interest Form -->
+    <section class="section section-white" id="register" aria-labelledby="register-heading">
       <div class="wrap">
-        <div class="cta-band" data-reveal>
-          <div>
-            <div class="eyebrow">Enroll a young person</div>
-            <h2>Interested in joining an upcoming session?</h2>
-            <p>Send us a note with your child's age group and interests, and our team will share upcoming dates in Dallas–Fort Worth.</p>
+        <div class="contact-grid">
+          <div class="contact-panel" data-reveal>
+            <div class="eyebrow">Parent &amp; guardian inquiry</div>
+            <h2 id="register-heading">Register your interest.</h2>
+            <p>Because Youths at Heart Corporation serves young people, program inquiries for minors should be initiated by a parent or legal guardian. We collect only the basic contact information needed to respond to your inquiry.</p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span>Child privacy &amp; safety</span>
+                <div>Please do not include sensitive personal details about a child in this initial form. Read our <a href="safeguarding.html" style="text-decoration: underline;">Child Safeguarding</a> and <a href="privacy.html" style="text-decoration: underline;">Privacy Policy</a> pages.</div>
+              </div>
+              <div class="contact-item">
+                <span>Questions by phone</span>
+                <a href="tel:+14693640694">469-364-0694</a>
+              </div>
+              <div class="contact-item">
+                <span>Email</span>
+                <a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a>
+              </div>
+            </div>
           </div>
-          <div class="cta-actions">
-            <a class="btn btn-leaf" href="get-involved.html?topic=Youth%20programs">Send an inquiry</a>
-            <a class="btn btn-ghost-light" href="book-club.html">Explore book club</a>
-          </div>
+
+          <form class="form-card" data-managed-form="program-registration" data-email-subject="Program Registration Interest" novalidate data-reveal data-delay="1">
+            <h3>Program Interest Inquiry</h3>
+            <p class="form-intro">Let us know which activities interest your family and we will share current schedules and registration steps.</p>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="prog-hp">Leave blank</label>
+              <input id="prog-hp" class="hp-input" name="website_url" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="prog-name">Parent, guardian, or adult participant name *</label>
+                <input id="prog-name" name="parent_or_adult_name" autocomplete="name" required placeholder="Full name" aria-describedby="prog-name-err">
+                <span class="field-error" id="prog-name-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="prog-email">Email address *</label>
+                <input id="prog-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="prog-email-err">
+                <span class="field-error" id="prog-email-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="prog-program">Program of interest *</label>
+                <select id="prog-program" name="topic" data-prefill="topic" required aria-describedby="prog-program-err">
+                  <option value="Youth programs">All Youth Programs</option>
+                  <option value="Dance & movement">Dance &amp; Movement</option>
+                  <option value="Music & singing">Music &amp; Singing</option>
+                  <option value="Faith & reading">Faith &amp; Reading</option>
+                  <option value="Beauty pageant">Beauty Pageant</option>
+                  <option value="Cultural performance">Cultural Performance</option>
+                  <option value="Spelling & literacy">Spelling &amp; Literacy</option>
+                  <option value="Book club">Youth Book Club</option>
+                </select>
+                <span class="field-error" id="prog-program-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="prog-age">General age group (optional)</label>
+                <select id="prog-age" name="age_group">
+                  <option value="Not specified">Prefer to discuss later</option>
+                  <option value="Elementary (ages 6–10)">Elementary (ages 6–10)</option>
+                  <option value="Middle school (ages 11–13)">Middle school (ages 11–13)</option>
+                  <option value="High school (ages 14–18)">High school (ages 14–18)</option>
+                  <option value="Young adult (18+)">Young adult (18+)</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="prog-message">Questions or notes *</label>
+                <textarea id="prog-message" name="message" required placeholder="Share any questions about schedules, locations, or getting started." aria-describedby="prog-msg-err"></textarea>
+                <span class="field-error" id="prog-msg-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <label class="checkbox-field">
+                  <input type="checkbox" name="consent" required aria-describedby="prog-consent-err">
+                  <span>I confirm that I am an adult (18+) or the parent/legal guardian submitting this inquiry, and I have reviewed the <a href="privacy.html">Privacy Policy</a>. *</span>
+                </label>
+                <span class="field-error" id="prog-consent-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <button class="btn btn-primary" type="submit">Send Program Inquiry</button>
+                <p class="form-note">Until an online form processor is connected, this opens a pre-filled email draft to info@youthsatheart.org. No information is stored on this website.</p>
+                <div class="form-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -321,26 +554,32 @@
               <span class="brand-sub">Corporation</span>
             </span>
           </a>
-          <p>A Dallas–Fort Worth nonprofit nurturing Nigerian and African-American youth through faith, heritage, learning, and creative expression.</p>
+          <p>Rooted in culture. Rising with purpose. Empowering young people in Dallas–Fort Worth through heritage, faith, literacy, creativity, and mentorship.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Organization</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="impact.html">Impact &amp; Goals</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="book-club.html">Book Club</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Community</h4>
+          <h4>Community &amp; Policies</h4>
           <ul>
-            <li><a href="book-club.html">Book club</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="safeguarding.html">Child Safeguarding</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
 
@@ -350,13 +589,19 @@
             <li><a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a></li>
             <li><a href="tel:+14693640694">469-364-0694</a></li>
             <li>P.O. Box 550221<br>Dallas, TX 75355-0221</li>
+            <li>Service area: Dallas–Fort Worth, TX</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Youths at Heart Corporation. All rights reserved.</span>
-        <a href="#main">Back to top</a>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="safeguarding.html">Child Safeguarding</a>
+          <a href="#main">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>

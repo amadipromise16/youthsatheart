@@ -3,9 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Youths at Heart Corporation community gatherings, cultural showcases, and the Annual Youth Award Dinner &amp; Forum in Dallas–Fort Worth.">
+  <meta name="description" content="Explore Youths at Heart Corporation youth events, cultural showcases, talent performances, and the Annual Youth Award Dinner &amp; Forum in Dallas–Fort Worth.">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#083b1e">
-  <title>Events | Youths at Heart Corporation</title>
+  <title>Youth Events and Cultural Activities | Youths at Heart Corporation</title>
+  <link rel="canonical" href="https://amadipromise16.github.io/youthsatheart/events.html">
+  <meta property="og:site_name" content="Youths at Heart Corporation">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Youth Events and Cultural Activities | Youths at Heart Corporation">
+  <meta property="og:description" content="Annual Youth Award Dinner &amp; Forum, cultural showcases, talent performances, and community event announcements in Dallas–Fort Worth.">
+  <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/events.html">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/event.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Youth Events and Cultural Activities | Youths at Heart Corporation">
+  <meta name="twitter:description" content="Community events, cultural showcases, and the Annual Youth Award Dinner &amp; Forum in Dallas–Fort Worth.">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/event.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -13,7 +25,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <div class="topbar">
     <div class="wrap">
@@ -23,7 +35,9 @@
         </svg>
         Dallas–Fort Worth, Texas
       </span>
-      <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      <div class="topbar-links">
+        <a class="topbar-phone" href="tel:+14693640694">469-364-0694</a>
+      </div>
     </div>
   </div>
 
@@ -47,7 +61,20 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="nav-link" href="about.html">About us</a>
+        <div class="nav-dropdown">
+          <a class="nav-link nav-dropdown-trigger" href="about.html">
+            About Us
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"/>
+            </svg>
+          </a>
+          <div class="nav-dropdown-menu">
+            <a href="about.html">Our Story &amp; Mission</a>
+            <a href="impact.html">Impact &amp; Goals</a>
+            <a href="safeguarding.html">Child Safeguarding</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+          </div>
+        </div>
         <div class="nav-dropdown">
           <a class="nav-link nav-dropdown-trigger" href="programs.html">
             Programs
@@ -55,17 +82,19 @@
               <path d="M5 7.5L10 12.5L15 7.5"/>
             </svg>
           </a>
-          <div class="nav-dropdown-menu" role="menu">
-            <a href="programs.html" role="menuitem">All Programs</a>
-            <a href="programs.html#culture" role="menuitem">Culture &amp; Heritage</a>
-            <a href="programs.html#faith" role="menuitem">Faith &amp; Reading</a>
-            <a href="programs.html#creativity" role="menuitem">Creativity &amp; Arts</a>
+          <div class="nav-dropdown-menu">
+            <a href="programs.html">All Programs</a>
+            <a href="programs.html#culture">Culture &amp; Heritage</a>
+            <a href="programs.html#faith">Faith &amp; Character</a>
+            <a href="programs.html#creativity">Creativity &amp; Arts</a>
+            <a href="programs.html#register">Register Your Interest</a>
           </div>
         </div>
         <a class="nav-link" href="events.html" aria-current="page">Events</a>
-        <a class="nav-link" href="book-club.html">Book club</a>
+        <a class="nav-link" href="book-club.html">Book Club</a>
         <a class="nav-link" href="gallery.html">Gallery</a>
-        <a class="nav-link" href="get-involved.html">Get involved</a>
+        <a class="nav-link" href="get-involved.html">Get Involved</a>
+        <a class="nav-link" href="contact.html">Contact</a>
         <a class="btn-donate" href="donate.html">Donate</a>
       </nav>
 
@@ -89,15 +118,24 @@
         </svg>
       </button>
     </div>
-    <nav class="drawer-links">
+    <nav class="drawer-links" aria-label="Mobile pages">
       <a href="index.html">Home</a>
-      <a href="about.html">About us</a>
+      <a href="about.html">About Us</a>
+      <a href="impact.html">Our Impact</a>
       <a href="programs.html">Programs</a>
       <a href="events.html" aria-current="page">Events</a>
-      <a href="book-club.html">Book club</a>
+      <a href="book-club.html">Book Club</a>
       <a href="gallery.html">Gallery</a>
-      <a href="get-involved.html">Get involved</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="contact.html">Contact Us</a>
     </nav>
+    <div class="drawer-divider" aria-hidden="true"></div>
+    <div class="drawer-sublinks">
+      <a href="faq.html">FAQ</a>
+      <a href="safeguarding.html">Child Safeguarding</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
     <div class="drawer-cta">
       <a class="btn-donate" href="donate.html">Donate</a>
     </div>
@@ -106,88 +144,220 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Events</span>
+        </nav>
         <div class="page-hero-inner" data-reveal="fade">
           <div class="eyebrow">Events &amp; community</div>
           <h1>Moments that matter.</h1>
-          <p>Connect with families, mentors, and young leaders across Dallas–Fort Worth through cultural showcases, recognition dinners, and inspiring community gatherings.</p>
+          <p>Youths at Heart Corporation brings families, mentors, and young people together across Dallas–Fort Worth through cultural showcases, talent performances, and annual youth recognition.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-white">
+    <!-- Upcoming Events Status + Signature Event -->
+    <section class="section section-white" id="upcoming" aria-labelledby="upcoming-heading">
       <div class="wrap">
-        <article class="feature-event" data-reveal="media">
+        <div class="section-head" data-reveal>
+          <div>
+            <div class="eyebrow">Upcoming events</div>
+            <h2 id="upcoming-heading">Confirmed dates &amp; announcements.</h2>
+          </div>
+          <p>New dates and venues are published here once finalized. Use the inquiry form below to receive direct updates.</p>
+        </div>
+
+        <div class="notice-box" data-reveal>
+          <strong>Upcoming Schedule Notice</strong>
+          <p>Specific dates, times, and venues for the next scheduled gathering have not yet been published online. Contact Youths at Heart Corporation directly to receive confirmed details as soon as they are announced.</p>
+        </div>
+
+        <!--
+          REUSABLE EVENT CARD TEMPLATE — duplicate when a confirmed event is announced:
+          <article class="event-card">
+            <div class="event-card-media"><img src="assets/event.webp" alt="[Event photo description]" loading="lazy"></div>
+            <div class="event-card-body">
+              <div><span class="status-badge">Registration Open</span></div>
+              <h3>[Event Title]</h3>
+              <div class="event-card-meta">
+                <span><strong>Date:</strong> [Confirmed Date]</span>
+                <span><strong>Time:</strong> [Confirmed Time]</span>
+                <span><strong>Venue:</strong> [Confirmed Venue, Dallas–Fort Worth, TX]</span>
+              </div>
+              <p>[Event description and accessibility notes]</p>
+              <div class="hero-actions"><a class="btn btn-primary" href="#event-register">Event Registration</a></div>
+            </div>
+          </article>
+        -->
+
+        <article class="feature-event" id="award-dinner" data-reveal="media">
           <div class="feature-event-media">
             <img src="assets/event.webp" alt="Young speaker addressing the audience at a Youths at Heart cultural showcase" loading="lazy">
           </div>
           <div class="feature-event-body">
             <div class="eyebrow">Signature event</div>
             <h2>Annual Youth Award Dinner &amp; Forum</h2>
-            <p>A cherished community gathering honoring contributions to human health in Dallas–Fort Worth and encouraging young people interested in medical careers, leadership, and service. Reach out to receive confirmed dates and venue details for the upcoming dinner.</p>
+            <p>A community gathering honoring contributions to human health in Dallas–Fort Worth and encouraging young people interested in medical careers, leadership, and community service.</p>
             <div class="event-facts">
               <div>
-                <span>Location</span>
+                <span>Date &amp; Time</span>
+                <strong>To be announced</strong>
+              </div>
+              <div>
+                <span>Service Area</span>
                 <strong>Dallas–Fort Worth, Texas</strong>
               </div>
               <div>
-                <span>Focus</span>
-                <strong>Youth Recognition &amp; Health Careers</strong>
+                <span>Registration Status</span>
+                <strong>Advance inquiries open</strong>
+              </div>
+              <div>
+                <span>Accessibility</span>
+                <strong>Contact us in advance for accommodation requests</strong>
               </div>
             </div>
             <div class="hero-actions">
-              <a class="btn btn-leaf" href="get-involved.html?topic=Annual%20Youth%20Award%20Dinner%20%26%20Forum">
-                Ask about the next event
+              <a class="btn btn-leaf" href="#event-register" data-scroll-form="event-register">
+                Request Next Event Details
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M4 10h12m-5-5 5 5-5 5"/>
                 </svg>
               </a>
-              <a class="btn btn-white" href="gallery.html">View photo gallery</a>
+              <a class="btn btn-white" href="gallery.html">Event Photographs</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="section section-cream">
+    <!-- Cultural Showcases, Talent Performances & Youth Recognition -->
+    <section class="section section-cream" aria-labelledby="activities-heading">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <div>
-            <div class="eyebrow">What to expect</div>
-            <h2>Community gatherings throughout the year.</h2>
+            <div class="eyebrow">Event categories</div>
+            <h2 id="activities-heading">Community gatherings throughout the year.</h2>
           </div>
-          <p>Every event welcomes parents, youth, mentors, churches, and neighborhood partners.</p>
+          <p>Our events create uplifting spaces for families, youth performers, mentors, and neighborhood supporters.</p>
         </div>
 
         <div class="values-grid">
-          <article class="value-card" data-reveal data-delay="1">
+          <article class="value-card" id="showcases" data-reveal data-delay="1">
             <span class="card-index">01</span>
-            <h3>Cultural showcases</h3>
-            <p>Celebrations of traditional Nigerian and African-American dance, attire, music, and storytelling that unite generations.</p>
+            <h3>Cultural Showcases</h3>
+            <p>Celebrations of African and American traditions featuring dance, cultural attire, and storytelling that strengthen intergenerational connection.</p>
           </article>
 
-          <article class="value-card" data-reveal data-delay="2">
+          <article class="value-card" id="performances" data-reveal data-delay="2">
             <span class="card-index">02</span>
-            <h3>Youth talent stages</h3>
-            <p>Live performances, choir features, and youth speaking forums where students build real-world confidence on stage.</p>
+            <h3>Talent Performances</h3>
+            <p>Encouraging youth stages for singing, choir ensembles, movement, and speaking where young people share their God-given talents.</p>
           </article>
 
-          <article class="value-card" data-reveal data-delay="3">
+          <article class="value-card" id="recognition" data-reveal data-delay="3">
             <span class="card-index">03</span>
-            <h3>Mentorship &amp; recognition</h3>
-            <p>Award dinners and career forums connecting ambitious young people with healthcare professionals and community leaders.</p>
+            <h3>Youth Recognition Activities</h3>
+            <p>Award dinners, educational forums, and milestone celebrations honoring community contributions and inspiring future medical and civic leaders.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="cta-band" style="margin-top: 56px;" data-reveal>
+    <!-- Past Events & Event Photographs -->
+    <section class="section section-white" id="past-events" aria-labelledby="past-heading">
+      <div class="wrap">
+        <div class="cta-band" data-reveal>
           <div>
-            <div class="eyebrow">Past highlights</div>
-            <h2>Explore moments from previous gatherings.</h2>
-            <p>Browse our curated community gallery or visit the legacy event photo archive.</p>
+            <div class="eyebrow">Past events &amp; photographs</div>
+            <h2 id="past-heading">Explore moments from previous gatherings.</h2>
+            <p>Browse our curated site gallery or visit the verified external event photo archive maintained by Youths at Heart.</p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-leaf" href="gallery.html">Open site gallery</a>
-            <a class="btn btn-ghost-light" href="https://youthsatheart.org/event-photos/" target="_blank" rel="noopener">Past event archive</a>
+            <a class="btn btn-leaf" href="gallery.html">View Site Gallery</a>
+            <a class="btn btn-ghost-light" href="https://youthsatheart.org/event-photos/" target="_blank" rel="noopener noreferrer">Past Event Photo Archive</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Announcements & Registration Inquiry -->
+    <section class="section section-cream" id="event-register" aria-labelledby="event-reg-heading">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-panel" data-reveal>
+            <div class="eyebrow">Event registration &amp; inquiries</div>
+            <h2 id="event-reg-heading">Ask about upcoming event dates.</h2>
+            <p>Interested in attending, volunteering, performing, or sponsoring an upcoming Youths at Heart gathering? Send us an inquiry and we will follow up with confirmed details.</p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <span>Email</span>
+                <a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a>
+              </div>
+              <div class="contact-item">
+                <span>Phone</span>
+                <a href="tel:+14693640694">469-364-0694</a>
+              </div>
+              <div class="contact-item">
+                <span>Mailing Address</span>
+                <div>P.O. Box 550221<br>Dallas, TX 75355-0221</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="form-card" data-managed-form="event-inquiry" data-email-subject="Event Inquiry" novalidate data-reveal data-delay="1">
+            <h3>Event Information Request</h3>
+            <p class="form-intro">Receive confirmed date, venue, and registration instructions as soon as the next event is announced.</p>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="evt-hp">Leave blank</label>
+              <input id="evt-hp" class="hp-input" name="website_url" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="evt-name">Your name *</label>
+                <input id="evt-name" name="name" autocomplete="name" required placeholder="Full name" aria-describedby="evt-name-err">
+                <span class="field-error" id="evt-name-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="evt-email">Email address *</label>
+                <input id="evt-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="evt-email-err">
+                <span class="field-error" id="evt-email-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <label for="evt-topic">Event interest</label>
+                <select id="evt-topic" name="topic" data-prefill="topic">
+                  <option value="Annual Youth Award Dinner &amp; Forum">Annual Youth Award Dinner &amp; Forum</option>
+                  <option value="Cultural Showcase">Cultural Showcases</option>
+                  <option value="Talent Performance">Youth Talent Performances</option>
+                  <option value="Event Volunteering or Sponsorship">Event Volunteering or Sponsorship</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="evt-msg">Message or accessibility notes *</label>
+                <textarea id="evt-msg" name="message" required placeholder="Let us know how you'd like to participate or any questions you have." aria-describedby="evt-msg-err"></textarea>
+                <span class="field-error" id="evt-msg-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <label class="checkbox-field">
+                  <input type="checkbox" name="consent" required aria-describedby="evt-consent-err">
+                  <span>I am an adult (18+) or parent/legal guardian submitting this event inquiry and have reviewed the <a href="privacy.html">Privacy Policy</a>. *</span>
+                </label>
+                <span class="field-error" id="evt-consent-err" aria-live="polite"></span>
+              </div>
+
+              <div class="field full">
+                <button class="btn btn-primary" type="submit">Send Event Inquiry</button>
+                <p class="form-note">Opens a pre-filled email draft to info@youthsatheart.org unless a form backend is configured. No data is stored on this site.</p>
+                <div class="form-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -212,26 +382,32 @@
               <span class="brand-sub">Corporation</span>
             </span>
           </a>
-          <p>A Dallas–Fort Worth nonprofit nurturing Nigerian and African-American youth through faith, heritage, learning, and creative expression.</p>
+          <p>Rooted in culture. Rising with purpose. Empowering young people in Dallas–Fort Worth through heritage, faith, literacy, creativity, and mentorship.</p>
         </div>
 
         <div class="footer-col">
-          <h4>Organization</h4>
+          <h4>Explore</h4>
           <ul>
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="impact.html">Impact &amp; Goals</a></li>
             <li><a href="programs.html">Programs</a></li>
             <li><a href="events.html">Events</a></li>
+            <li><a href="book-club.html">Book Club</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Community</h4>
+          <h4>Community &amp; Policies</h4>
           <ul>
-            <li><a href="book-club.html">Book club</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="get-involved.html">Get involved</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
             <li><a href="donate.html">Donate</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="safeguarding.html">Child Safeguarding</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
           </ul>
         </div>
 
@@ -241,13 +417,19 @@
             <li><a href="mailto:info@youthsatheart.org">info@youthsatheart.org</a></li>
             <li><a href="tel:+14693640694">469-364-0694</a></li>
             <li>P.O. Box 550221<br>Dallas, TX 75355-0221</li>
+            <li>Service area: Dallas–Fort Worth, TX</li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Youths at Heart Corporation. All rights reserved.</span>
-        <a href="#main">Back to top</a>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+          <a href="safeguarding.html">Child Safeguarding</a>
+          <a href="#main">Back to top</a>
+        </div>
       </div>
     </div>
   </footer>
