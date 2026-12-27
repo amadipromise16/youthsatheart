@@ -1,0 +1,11 @@
+# Exclude secrets, runtime logs, local databases, and generated deployment archives
+.env
+.env.*
+!hostinger-app/.env.example
+hostinger-app/.env
+hostinger-app/storage/logs/*.log
+hostinger-app/storage/cache/*
+*.sqlite
+*.zip
+.DS_Store
+Thumbs.db
