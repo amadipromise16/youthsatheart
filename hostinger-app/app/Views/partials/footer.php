@@ -64,8 +64,10 @@ declare(strict_types=1);
         <a href="privacy">Privacy Policy</a>
         <a href="terms">Terms of Use</a>
         <a href="safeguarding">Child Safeguarding</a>
-        <a href="#main">Back to top</a>
       </div>
+    </div>
+    <div class="footer-top-action">
+      <a class="back-to-top-btn" href="#main" data-back-to-top aria-label="Scroll back to top of page">Back to Top</a>
     </div>
   </div>
 </footer>

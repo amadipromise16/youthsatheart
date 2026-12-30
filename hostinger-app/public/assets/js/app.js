@@ -88,81 +88,191 @@
     }
   }
 
-  /* 5. Gallery Filters & Keyboard-Accessible Lightbox */
+  /* 5. Gallery Filters, Pagination & Keyboard/Touch-Accessible Lightbox */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
-  if (filterBtns.length > 0 && galleryCards.length > 0) {
+  const galleryStatus = document.getElementById('gallery-status');
+  const paginationWrap = document.getElementById('gallery-pagination');
+  const paginationNote = document.getElementById('gallery-pagination-note');
+  const loadMoreBtn = document.getElementById('gallery-load-more');
+  const showAllBtn = document.getElementById('gallery-show-all');
+
+  if (galleryCards.length > 0) {
+    const PAGE_SIZE = 24;
+    let activeCategory = 'all';
+    let visibleLimit = PAGE_SIZE;
+
+    const getMatchingCards = () =>
+      galleryCards.filter((card) => activeCategory === 'all' || card.dataset.category === activeCategory);
+
+    function applyGalleryView() {
+      const matching = getMatchingCards();
+      const totalMatching = matching.length;
+      const shownCount = Math.min(visibleLimit, totalMatching);
+      const matchingSet = new Set(matching);
+
+      let indexInCategory = 0;
+      galleryCards.forEach((card) => {
+        const matches = matchingSet.has(card);
+        card.classList.toggle('is-hidden', !matches);
+        if (!matches) {
+          card.classList.remove('is-paginated-hidden');
+          return;
+        }
+        const withinLimit = indexInCategory < shownCount;
+        card.classList.toggle('is-paginated-hidden', !withinLimit);
+        if (withinLimit) card.classList.add('is-visible');
+        indexInCategory += 1;
+      });
+
+      if (galleryStatus) {
+        galleryStatus.textContent = 'Showing ' + shownCount + ' of ' + totalMatching + ' photos';
+      }
+
+      if (paginationWrap) {
+        const remaining = totalMatching - shownCount;
+        paginationWrap.hidden = remaining <= 0;
+        if (remaining > 0) {
+          if (paginationNote) {
+            paginationNote.textContent = 'Showing ' + shownCount + ' of ' + totalMatching + ' photos';
+          }
+          if (loadMoreBtn) {
+            const nextBatch = Math.min(PAGE_SIZE, remaining);
+            loadMoreBtn.textContent =
+              remaining <= PAGE_SIZE
+                ? 'Load Remaining ' + remaining + ' Photos'
+                : 'Load ' + nextBatch + ' More Photos';
+          }
+          if (showAllBtn) {
+            showAllBtn.textContent = 'Show All ' + totalMatching + ' Photos';
+          }
+        }
+      }
+    }
+
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cat = btn.dataset.filter;
+        activeCategory = btn.dataset.filter || 'all';
+        visibleLimit = PAGE_SIZE;
         filterBtns.forEach((b) => {
           const active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', String(active));
         });
-        galleryCards.forEach((card) => {
-          const match = cat === 'all' || card.dataset.category === cat;
-          card.classList.toggle('is-hidden', !match);
-          if (match) card.classList.add('is-visible');
+        applyGalleryView();
+      });
+    });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += PAGE_SIZE;
+        applyGalleryView();
+      });
+    }
+
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        visibleLimit = galleryCards.length;
+        applyGalleryView();
+      });
+    }
+
+    applyGalleryView();
+
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox) {
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCaption = document.getElementById('lightbox-caption');
+      const lbCounter = document.getElementById('lightbox-counter');
+      const lbPrev = document.getElementById('lightbox-prev');
+      const lbNext = document.getElementById('lightbox-next');
+      const lbClose = document.getElementById('lightbox-close');
+      let currentIndex = 0;
+      let lastTrigger = null;
+      let touchStartX = null;
+
+      const lightboxCards = () => galleryCards.filter((c) => !c.classList.contains('is-hidden'));
+      const getFullSrc = (card) => {
+        if (!card) return '';
+        if (card.dataset.full) return card.dataset.full;
+        const img = card.querySelector('img');
+        return img ? img.getAttribute('src') || '' : '';
+      };
+      const preloadCard = (card) => {
+        const src = getFullSrc(card);
+        if (src) {
+          const pre = new Image();
+          pre.src = src;
+        }
+      };
+
+      function showLightbox(index) {
+        const list = lightboxCards();
+        if (!list.length) return;
+        currentIndex = (index + list.length) % list.length;
+        const card = list[currentIndex];
+        const img = card.querySelector('img');
+        const title = card.querySelector('strong');
+        const cat = card.querySelector('.gallery-caption span');
+        if (lbImg && img) {
+          lbImg.src = getFullSrc(card);
+          lbImg.alt = img.getAttribute('alt') || '';
+        }
+        if (lbCaption && title) lbCaption.textContent = title.textContent;
+        if (lbCounter) {
+          const catText = cat ? ' \u00b7 ' + cat.textContent : '';
+          lbCounter.textContent = 'Photo ' + (currentIndex + 1) + ' of ' + list.length + catText;
+        }
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('lightbox-open');
+        if (lbClose) lbClose.focus();
+        if (list.length > 1) {
+          preloadCard(list[(currentIndex + 1) % list.length]);
+          preloadCard(list[(currentIndex - 1 + list.length) % list.length]);
+        }
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('lightbox-open');
+        if (lastTrigger && !lastTrigger.classList.contains('is-paginated-hidden')) lastTrigger.focus();
+      }
+
+      galleryCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          lastTrigger = card;
+          const idx = lightboxCards().indexOf(card);
+          showLightbox(idx >= 0 ? idx : 0);
         });
       });
-    });
-  }
-
-  const lightbox = document.getElementById('lightbox');
-  if (lightbox && galleryCards.length > 0) {
-    const lbImg = document.getElementById('lightbox-img');
-    const lbCaption = document.getElementById('lightbox-caption');
-    const lbPrev = document.getElementById('lightbox-prev');
-    const lbNext = document.getElementById('lightbox-next');
-    const lbClose = document.getElementById('lightbox-close');
-    let currentIndex = 0;
-    let lastTrigger = null;
-
-    const visibleCards = () => galleryCards.filter((c) => !c.classList.contains('is-hidden'));
-
-    function showLightbox(index) {
-      const list = visibleCards();
-      if (!list.length) return;
-      currentIndex = (index + list.length) % list.length;
-      const card = list[currentIndex];
-      const img = card.querySelector('img');
-      const title = card.querySelector('strong');
-      if (lbImg && img) {
-        lbImg.src = img.getAttribute('src') || '';
-        lbImg.alt = img.getAttribute('alt') || '';
-      }
-      if (lbCaption && title) lbCaption.textContent = title.textContent;
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('lightbox-open');
-      if (lbClose) lbClose.focus();
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('lightbox-open');
-      if (lastTrigger) lastTrigger.focus();
-    }
-
-    galleryCards.forEach((card) => {
-      card.addEventListener('click', () => {
-        lastTrigger = card;
-        const idx = visibleCards().indexOf(card);
-        showLightbox(idx >= 0 ? idx : 0);
+      if (lbPrev) lbPrev.addEventListener('click', () => showLightbox(currentIndex - 1));
+      if (lbNext) lbNext.addEventListener('click', () => showLightbox(currentIndex + 1));
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      lightbox.addEventListener(
+        'touchstart',
+        (e) => { if (e.touches && e.touches.length === 1) touchStartX = e.touches[0].clientX; },
+        { passive: true }
+      );
+      lightbox.addEventListener(
+        'touchend',
+        (e) => {
+          if (touchStartX === null || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 45) showLightbox(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+        },
+        { passive: true }
+      );
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') showLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') showLightbox(currentIndex + 1);
       });
-    });
-    if (lbPrev) lbPrev.addEventListener('click', () => showLightbox(currentIndex - 1));
-    if (lbNext) lbNext.addEventListener('click', () => showLightbox(currentIndex + 1));
-    if (lbClose) lbClose.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') showLightbox(currentIndex - 1);
-      if (e.key === 'ArrowRight') showLightbox(currentIndex + 1);
-    });
+    }
   }
 
   /* 6. Topic Prefill & Scroll Helpers */
@@ -320,4 +430,15 @@
   /* 8. Dynamic Copyright Year */
   const y = document.getElementById('year');
   if (y) y.textContent = String(new Date().getFullYear());
+
+  /* 9. Smooth Back-to-Top Button */
+  document.querySelectorAll('[data-back-to-top]').forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    });
+  });
 })();

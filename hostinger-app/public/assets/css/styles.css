@@ -1668,14 +1668,33 @@ summary:focus-visible {
 
 /* Gallery & Lightbox */
 
+.gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: 30px;
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 30px;
+  margin-bottom: 0;
+}
+
+.gallery-status {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 9px 18px;
   border-radius: 999px;
   border: 1.5px solid var(--line);
@@ -1685,6 +1704,26 @@ summary:focus-visible {
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--navy-tint);
+  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.filter-btn.is-active .filter-count {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
 }
 
 .filter-btn:hover {
@@ -1723,8 +1762,35 @@ summary:focus-visible {
   box-shadow: var(--shadow-md);
 }
 
-.gallery-card.is-hidden {
+.gallery-card.is-hidden,
+.gallery-card.is-paginated-hidden {
   display: none;
+}
+
+.gallery-pagination {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.gallery-pagination[hidden] {
+  display: none;
+}
+
+.gallery-pagination-note {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.gallery-pagination-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .gallery-thumb {
@@ -1812,11 +1878,26 @@ summary:focus-visible {
   gap: 16px;
 }
 
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
 .lightbox-bar p {
   color: var(--navy);
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.05rem;
+}
+
+.lightbox-counter {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 
 .lightbox-controls {
@@ -2293,6 +2374,56 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
+.footer-top-action {
+  padding-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(44, 56, 76, 0.85) 0%, rgba(28, 39, 57, 0.95) 100%);
+  color: rgba(241, 245, 249, 0.96);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 6px 18px rgba(190, 208, 232, 0.28),
+    0 2px 6px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition:
+    transform 0.22s var(--ease-out),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.back-to-top-btn:hover {
+  color: #ffffff;
+  text-decoration: none;
+  border-color: rgba(235, 195, 103, 0.65);
+  transform: translateY(-2px);
+  box-shadow:
+    0 9px 24px rgba(196, 214, 238, 0.38),
+    0 0 14px rgba(235, 195, 103, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.back-to-top-btn:active {
+  transform: translateY(0);
+}
+
 /* ==========================================================================
    Progressive Scroll-Reveal Animations
    ========================================================================== */
@@ -2497,6 +2628,28 @@ html.reveal-ready [data-delay="3"] {
 
   .newsletter-row {
     flex-direction: column;
+  }
+
+  .gallery-toolbar {
+    align-items: flex-start;
+  }
+
+  .gallery-pagination-actions {
+    width: 100%;
+  }
+
+  .gallery-pagination-actions .btn {
+    flex: 1 1 180px;
+  }
+
+  .lightbox-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+
+  .lightbox-controls {
+    align-self: flex-end;
   }
 
   .footer-grid {

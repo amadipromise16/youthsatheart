@@ -66,7 +66,7 @@ final class PageController
                 'title'       => 'Photo Gallery | Youths at Heart Corporation',
                 'description' => 'Community activities, cultural heritage, faith and arts, and youth showcase imagery alongside our verified historical event photo archive.',
                 'canonical'   => app_url('gallery'),
-                'og_image'    => app_url('assets/images/spark-culture.webp'),
+                'og_image'    => app_url('assets/images/gallery/yah-01.webp'),
                 'nav'         => 'gallery',
             ],
             'get-involved' => [

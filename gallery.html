@@ -13,11 +13,11 @@
   <meta property="og:title" content="Photo Gallery | Youths at Heart Corporation">
   <meta property="og:description" content="Scenes of community, Nigerian and African-American heritage, faith, creativity, and youth events.">
   <meta property="og:url" content="https://amadipromise16.github.io/youthsatheart/gallery.html">
-  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/spark-culture.webp">
+  <meta property="og:image" content="https://amadipromise16.github.io/youthsatheart/assets/gallery/yah-01.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Photo Gallery | Youths at Heart Corporation">
   <meta name="twitter:description" content="Explore gallery images across community activities, culture, faith, creativity, and events.">
-  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/spark-culture.webp">
+  <meta name="twitter:image" content="https://amadipromise16.github.io/youthsatheart/assets/gallery/yah-01.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,600&display=swap" rel="stylesheet">
@@ -159,83 +159,1225 @@
       <div class="wrap">
         <div class="notice-box" data-reveal>
           <strong>Photography &amp; Child Privacy Notice</strong>
-          <p>The curated images below illustrate the themes of Youths at Heart Corporation's website design. Historical event photographs from past gatherings are available in the verified archive linked below. Before publishing identifiable photographs or videos of minors, written parent or legal guardian permission is required in line with our <a href="safeguarding.html" style="text-decoration: underline;">Child Safeguarding</a> standards.</p>
+          <p>This gallery showcases photographs from Youths at Heart Corporation community gatherings, cultural showcases, youth award dinners, orphanage outreach, and leadership forums in Dallas–Fort Worth. Additional historical event photographs are also available in our verified archive linked below. Before publishing identifiable photographs or videos of minors, written parent or legal guardian permission is required in line with our <a href="safeguarding.html" style="text-decoration: underline;">Child Safeguarding</a> standards.</p>
         </div>
 
-        <div class="filter-bar" role="toolbar" aria-label="Filter gallery photos" data-reveal="fade">
-          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos</button>
-          <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community Activities</button>
-          <button class="filter-btn" type="button" data-filter="culture" aria-pressed="false">Culture &amp; Heritage</button>
-          <button class="filter-btn" type="button" data-filter="faith-arts" aria-pressed="false">Faith &amp; Arts</button>
-          <button class="filter-btn" type="button" data-filter="events" aria-pressed="false">Youth Events</button>
+        <div class="gallery-toolbar" data-reveal="fade">
+          <div class="filter-bar" role="toolbar" aria-label="Filter gallery photos">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos <span class="filter-count">119</span></button>
+            <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community Activities <span class="filter-count">30</span></button>
+            <button class="filter-btn" type="button" data-filter="culture" aria-pressed="false">Culture &amp; Heritage <span class="filter-count">29</span></button>
+            <button class="filter-btn" type="button" data-filter="faith-arts" aria-pressed="false">Faith &amp; Arts <span class="filter-count">8</span></button>
+            <button class="filter-btn" type="button" data-filter="events" aria-pressed="false">Youth Events <span class="filter-count">52</span></button>
+          </div>
+          <p class="gallery-status" id="gallery-status" aria-live="polite">Showing 24 of 119 photos</p>
         </div>
 
         <!--
           TO ADD NEW APPROVED ORGANIZATIONAL PHOTOGRAPHS:
-          1. Save the optimized WebP or JPG image inside /assets (e.g., assets/event-dinner-2026.webp).
+          1. Save optimized WebP images inside /assets/gallery (and thumbnails in /assets/gallery/thumbs).
           2. Confirm parent/guardian permission for any identifiable minors.
-          3. Copy one <button class="gallery-card" ...> block below and update data-category, src, alt, category, and caption.
+          3. Copy one <button class="gallery-card" ...> block below and update data-category, data-full, src, alt, category, and caption.
         -->
         <div class="gallery-grid">
-          <button class="gallery-card" type="button" data-category="community" data-reveal="media" data-delay="1">
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-01.webp" data-reveal="media" data-delay="1">
             <div class="gallery-thumb">
-              <img src="assets/hero-home.webp" srcset="assets/hero-home-sm.webp 640w, assets/hero-home.webp 1274w" sizes="(max-width: 1000px) 100vw, 50vw" width="1274" height="526" alt="Illustrative scene of Nigerian-American youth smiling together with the Dallas skyline behind them" loading="lazy">
+              <img src="assets/gallery/thumbs/yah-01.webp" width="640" height="426" alt="Youths at Heart Corporation presenting a $500 donation check to Compassion Orphanage" loading="eager" decoding="async">
             </div>
             <div class="gallery-caption">
               <span>Community Activities</span>
-              <strong>Dallas–Fort Worth Youth Fellowship (Illustrative)</strong>
+              <strong>Compassion Orphanage Donation Check</strong>
             </div>
           </button>
 
-          <button class="gallery-card" type="button" data-category="culture" data-reveal="media" data-delay="2">
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-02.webp" data-reveal="media" data-delay="2">
             <div class="gallery-thumb">
-              <img src="assets/spark-culture.webp" width="640" height="211" alt="Illustrative scene of young women celebrating Nigerian cultural attire and coral beads" loading="lazy">
+              <img src="assets/gallery/thumbs/yah-02.webp" width="640" height="426" alt="Community leaders in traditional Nigerian attire and coral beads on stage at the Youths at Heart gala" loading="eager" decoding="async">
             </div>
             <div class="gallery-caption">
               <span>Culture &amp; Heritage</span>
-              <strong>Celebrating Cultural Roots (Illustrative)</strong>
+              <strong>Celebrating Cultural Heritage &amp; Leadership</strong>
             </div>
           </button>
 
-          <button class="gallery-card" type="button" data-category="events" data-reveal="media" data-delay="3">
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-03.webp" data-reveal="media" data-delay="3">
             <div class="gallery-thumb">
-              <img src="assets/event.webp" srcset="assets/event-sm.webp 640w, assets/event.webp 1280w" sizes="(max-width: 1000px) 100vw, 50vw" width="1280" height="853" alt="Illustrative youth cultural showcase featuring a young speaker holding a microphone" loading="lazy">
-            </div>
-            <div class="gallery-caption">
-              <span>Youth Events</span>
-              <strong>Cultural Showcase &amp; Youth Speaking (Illustrative)</strong>
-            </div>
-          </button>
-
-          <button class="gallery-card" type="button" data-category="faith-arts" data-reveal="media" data-delay="1">
-            <div class="gallery-thumb">
-              <img src="assets/spark-faith.webp" width="640" height="207" alt="Illustrative scene of a young man in prayer alongside supportive peers" loading="lazy">
+              <img src="assets/gallery/thumbs/yah-03.webp" width="471" height="640" alt="Young vocalist performing live on stage at the Youths at Heart evening showcase" loading="eager" decoding="async">
             </div>
             <div class="gallery-caption">
               <span>Faith &amp; Arts</span>
-              <strong>Faith &amp; Character Fellowship (Illustrative)</strong>
+              <strong>Live Vocal Performance at the Showcase</strong>
             </div>
           </button>
 
-          <button class="gallery-card" type="button" data-category="faith-arts" data-reveal="media" data-delay="2">
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-04.webp" data-reveal="media" data-delay="1">
             <div class="gallery-thumb">
-              <img src="assets/spark-creativity.webp" width="640" height="209" alt="Illustrative scene of a young artist painting on a canvas easel" loading="lazy">
+              <img src="assets/gallery/thumbs/yah-04.webp" width="640" height="426" alt="Youth performers showcasing vibrant African cultural dance choreography at the gala" loading="eager" decoding="async">
             </div>
             <div class="gallery-caption">
-              <span>Faith &amp; Arts</span>
-              <strong>Creative Studio &amp; Arts (Illustrative)</strong>
+              <span>Culture &amp; Heritage</span>
+              <strong>Youth Cultural Dance Showcase</strong>
             </div>
           </button>
 
-          <button class="gallery-card" type="button" data-category="community" data-reveal="media" data-delay="3">
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-05.webp" data-reveal="media" data-delay="2">
             <div class="gallery-thumb">
-              <img src="assets/hero.webp" srcset="assets/hero-sm.webp 720w, assets/hero.webp 1440w" sizes="(max-width: 1000px) 100vw, 50vw" width="1440" height="960" alt="Illustrative portrait of joyful Nigerian-American youth gathered outdoors in Dallas" loading="lazy">
+              <img src="assets/gallery/thumbs/yah-05.webp" width="640" height="499" alt="Youths at Heart Corporation presenting $500 donation checks to Martha's and Compassion Orphanages" loading="eager" decoding="async">
             </div>
             <div class="gallery-caption">
               <span>Community Activities</span>
-              <strong>Outdoor Community Gathering (Illustrative)</strong>
+              <strong>Orphanage Outreach &amp; Charitable Giving</strong>
             </div>
           </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-06.webp" data-reveal="media" data-delay="3">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-06.webp" width="640" height="426" alt="Community leaders and guests displaying a framed recognition award in cultural attire" loading="eager" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Heritage Honorees with Recognition Award</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-07.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-07.webp" width="640" height="502" alt="Gala host welcoming families, youth, and honorees at the Youths at Heart celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Master of Ceremonies Welcoming Guests</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-08.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-08.webp" width="640" height="426" alt="Young cultural dancers smiling together in coordinated Ankara performance attire" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Youth Cultural Performers Portrait</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-09.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-09.webp" width="426" height="640" alt="Engraved gold Youths at Heart recognition trophy displayed ahead of the awards ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Annual Youth Award Dinner Trophy</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-10.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-10.webp" width="640" height="426" alt="Group portrait of community leaders and civic guests at the Youths at Heart awards evening" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Distinguished Leaders &amp; Civic Guests</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-11.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-11.webp" width="640" height="426" alt="Young dancers performing a choreographed cultural routine at the Youths at Heart showcase" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Youth Cultural Dance Ensemble</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-12.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-12.webp" width="640" height="506" alt="Young woman smiling on stage with a microphone during the Youths at Heart evening showcase" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Youth Arts &amp; Vocal Spotlight</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-13.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-13.webp" width="640" height="426" alt="Cultural dance troupe performing joyfully before Youths at Heart guests" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Traditional Dance Troupe Performance</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-14.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-14.webp" width="640" height="490" alt="Community leaders in traditional caps and coral beads presenting a recognition plaque" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Community Recognition &amp; Cultural Pride</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-15.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-15.webp" width="640" height="426" alt="Community honoree in traditional gele and attire holding her framed certificate" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Honoree Receiving Framed Certificate</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-16.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-16.webp" width="640" height="381" alt="Two hosts in traditional patterned tunic and formal suit leading the evening program" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Gala Co-Hosts in Cultural &amp; Formal Attire</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-17.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-17.webp" width="640" height="426" alt="Speaker presenting the Youths at Heart Outreach Magazine at the podium" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Youths at Heart Outreach Magazine Launch</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-18.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-18.webp" width="640" height="426" alt="Clergy leader smiling warmly while supporting the Youths at Heart community gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Faith Leadership &amp; Youth Mentorship</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-19.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-19.webp" width="465" height="640" alt="Faith leader and community partner smiling together at the Youths at Heart event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Faith &amp; Community Partnership</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-20.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-20.webp" width="426" height="640" alt="Full-stage view of a young vocalist performing during the Youths at Heart showcase" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Stage Performance &amp; Creative Arts</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-21.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-21.webp" width="426" height="640" alt="Close-up of a young vocalist performing an expressive musical number at the gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Musical Talent on the Showcase Stage</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-22.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-22.webp" width="640" height="426" alt="Youth cultural dance ensemble performing in vibrant coordinated attire" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Heritage Dance Ensemble in Motion</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-23.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-23.webp" width="640" height="426" alt="Young cultural performers completing a choreographed finale pose at the showcase" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Cultural Dance Showcase Finale</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-24.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-24.webp" width="640" height="426" alt="Group portrait of award recipients, speakers, and guests at the Youths at Heart celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Honorees &amp; Community Group Portrait</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-25.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-25.webp" width="640" height="449" alt="Master of ceremonies addressing guests in formal attire at the Youths at Heart gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Evening Program Host &amp; Remarks</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-26.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-26.webp" width="640" height="426" alt="Community leader in traditional maroon attire delivering remarks wearing a ceremonial medallion" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Opening Remarks by Leadership</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-27.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-27.webp" width="640" height="426" alt="Organization leader addressing attendees with program notes at the annual forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Annual Youth Forum Address</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-28.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-28.webp" width="640" height="497" alt="Community leader delivering keynote remarks at the Youths at Heart dinner" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Keynote Address in Traditional Attire</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-29.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-29.webp" width="467" height="640" alt="Speaker addressing guests enthusiastically on stage at the Youths at Heart event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Keynote Speaker on Stage</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-30.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-30.webp" width="473" height="640" alt="Three Youths at Heart leaders standing together wearing ceremonial medallions" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Leaders Wearing Medallions</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-31.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-31.webp" width="510" height="640" alt="Two Youths at Heart leaders standing together with honorary medallions" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Leadership Fellowship &amp; Honors</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-32.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-32.webp" width="640" height="452" alt="Young speaker addressing attendees alongside a senior community leader" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Youth Speaker &amp; Community Elder</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-33.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-33.webp" width="426" height="640" alt="Young speaker sharing reflections at the Youths at Heart evening gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Youth Voice at the Evening Forum</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-34.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-34.webp" width="640" height="444" alt="Guest speaker delivering remarks into the microphone at the Youths at Heart forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Guest Speaker Engaging the Audience</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-35.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-35.webp" width="486" height="640" alt="Speaker smiling while delivering remarks with program notes in hand" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Inspiring Words at the Gala</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-36.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-36.webp" width="640" height="409" alt="Inductees raising their right hands during a formal Youths at Heart induction ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Leadership Induction &amp; Oath Ceremony</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-37.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-37.webp" width="640" height="420" alt="Civic and community leaders taking part in an induction pledge on stage" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Pledge &amp; Induction</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-38.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-38.webp" width="640" height="393" alt="Presenter leading inductees through recognition remarks during the ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Induction Ceremony Remarks</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-39.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-39.webp" width="426" height="640" alt="Speaker in red cap and patterned tunic engaging the audience during the celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Celebratory Cultural Remarks</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-40.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-40.webp" width="640" height="426" alt="Community leader in traditional patterned attire speaking with the event program in hand" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Cultural Leader Sharing Reflections</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-41.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-41.webp" width="481" height="640" alt="Event coordinator addressing guests on the banquet floor during the evening" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Program Host on the Gala Floor</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-42.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-42.webp" width="640" height="412" alt="Community attendees mingling in traditional and formal attire at the banquet" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Guests in Nigerian &amp; Formal Attire</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-43.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-43.webp" width="640" height="353" alt="Attendees seated together enjoying the Youths at Heart evening program" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Guests at the Banquet</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-44.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-44.webp" width="640" height="450" alt="Two guests smiling warmly at a Youths at Heart community gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Warm Fellowship Among Guests</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-45.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-45.webp" width="640" height="455" alt="Presentation of a Youths at Heart recognition trophy during the awards ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Award Trophy Presentation</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-46.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-46.webp" width="640" height="426" alt="Presentation of a framed Certificate of Appreciation at the awards dinner" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Certificate of Appreciation Presentation</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-47.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-47.webp" width="640" height="426" alt="Honoree accepting a crystal recognition award from a community elder" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Crystal Recognition Award Presentation</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-48.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-48.webp" width="640" height="426" alt="Recipient accepting an engraved recognition trophy on stage" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Leadership Excellence Award</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-49.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-49.webp" width="640" height="426" alt="Honorees and presenter sharing a celebratory moment during the awards ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Award Presentation &amp; Applause</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-50.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-50.webp" width="640" height="426" alt="Two leaders in Nigerian heritage attire exchanging congratulations at the event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Traditional Leaders Sharing Recognition</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-51.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-51.webp" width="640" height="426" alt="Presenter and honoree shaking hands during the Youths at Heart award ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Service Recognition</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-52.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-52.webp" width="640" height="426" alt="Group of award presenters and recipients celebrating together with a trophy" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Honorees &amp; Presenters on Stage</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-53.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-53.webp" width="640" height="426" alt="Community leaders presenting a crystal recognition award during the ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Presenting the Community Award</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-54.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-54.webp" width="640" height="426" alt="Honoree delivering acceptance remarks while holding her recognition award" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Award Recipient Acceptance Speech</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-55.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-55.webp" width="640" height="426" alt="Community members exchanging warm greetings during the awards dinner" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Congratulatory Community Handshake</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-56.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-56.webp" width="426" height="640" alt="Gold recognition trophy prepared for Youths at Heart award recipients" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Youths at Heart Gold Trophy</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-57.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-57.webp" width="640" height="426" alt="Recognition trophy displayed beside ceremonial banners at the event venue" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Ceremonial Venue &amp; Trophy Display</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-58.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-58.webp" width="426" height="640" alt="Event poster celebrating the Youths at Heart Leadership Award and Outreach Magazine" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Leadership Award &amp; Magazine Poster</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-59.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-59.webp" width="640" height="426" alt="Community supporter holding a printed issue of the Youths at Heart Outreach Magazine" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Youths at Heart Outreach Magazine</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-60.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-60.webp" width="640" height="426" alt="Speaker holding up a Youths at Heart publication while addressing guests" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Sharing Youths at Heart Publications</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-61.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-61.webp" width="640" height="426" alt="Community elder in traditional red cap speaking at the Youths at Heart gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Elder Addressing the Forum</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-62.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-62.webp" width="640" height="426" alt="Panelists seated at the head table during the Youths at Heart community forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Leadership Forum Panel Table</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-63.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-63.webp" width="640" height="426" alt="Community leaders and speakers participating in a seated panel discussion" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Forum Panel Session</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-64.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-64.webp" width="640" height="426" alt="Panel members standing in recognition before attendees at the youth forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Forum Panelists Standing Recognition</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-65.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-65.webp" width="640" height="426" alt="Community leader speaking into the microphone during the forum panel" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Panelist Sharing Mentorship Insights</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-66.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-66.webp" width="640" height="426" alt="Community elder in traditional white agbada speaking at the leadership forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Elder Sharing Cultural Wisdom</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-67.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-67.webp" width="426" height="640" alt="Guest speaker sharing insights with youth and parents at the forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Civic Speaker Addressing Families</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-68.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-68.webp" width="640" height="426" alt="Speaker delivering closing remarks at the Youths at Heart community forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Closing Reflections at the Forum</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-69.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-69.webp" width="640" height="426" alt="Speaker addressing guests across the hall at the Youths at Heart gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Hall Address</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-70.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-70.webp" width="640" height="426" alt="Guest speaker sharing an encouraging message at the microphone" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Guest Speaker Message to Youth</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-71.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-71.webp" width="640" height="426" alt="Speaker addressing attendees during a Youths at Heart community program" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Program Remarks</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-72.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-72.webp" width="640" height="426" alt="Two community leaders smiling in Nigerian traditional attire at the celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Leaders in Traditional Nigerian Attire</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-73.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-73.webp" width="640" height="426" alt="Community leader smiling warmly in traditional white Nigerian agbada and cap" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Heritage Leader Portrait</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-74.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-74.webp" width="426" height="640" alt="Two elders standing together in traditional attire at the Youths at Heart event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Community Elders Portrait</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-75.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-75.webp" width="640" height="426" alt="Community leader in embroidered agbada presenting an honor to a guest" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Cultural Recognition &amp; Fellowship</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-76.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-76.webp" width="640" height="371" alt="Lineup of Youths at Heart leaders and guests posing together at the forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Honorees &amp; Civic Leaders Group Photo</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-77.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-77.webp" width="465" height="640" alt="Two guests dressed in white formal attire at the Youths at Heart gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Evening Gala Guests Portrait</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-78.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-78.webp" width="640" height="426" alt="Two leaders sharing a warm conversation at the Youths at Heart gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Leaders in Conversation</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-79.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-79.webp" width="640" height="426" alt="Two guests smiling together at the Youths at Heart community banquet" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Banquet Table Fellowship</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-80.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-80.webp" width="640" height="426" alt="Community leaders greeting a guest warmly at the evening gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Welcoming Guests &amp; Honorees</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-81.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-81.webp" width="640" height="426" alt="Young attendees enjoying conversation and fellowship at the forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Youth Attendees at the Forum</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-82.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-82.webp" width="458" height="640" alt="Two community partners shaking hands at a Youths at Heart gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Civic &amp; Community Partnership</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-83.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-83.webp" width="451" height="590" alt="Two community leaders shaking hands during a Youths at Heart event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Leadership Handshake</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-84.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-84.webp" width="640" height="447" alt="Community members sharing an award presentation moment at the event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Appreciation Moment</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-85.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-85.webp" width="640" height="502" alt="Gala host welcoming families, youth, and honorees at the Youths at Heart celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Gala Master of Ceremonies — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-86.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-86.webp" width="640" height="444" alt="Guest speaker delivering remarks into the microphone at the Youths at Heart forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Guest Speaker Engaging Youth — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-87.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-87.webp" width="640" height="426" alt="Youths at Heart Corporation presenting a $500 donation check to Compassion Orphanage" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Compassion Orphanage Check Presentation — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-88.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-88.webp" width="640" height="499" alt="Youths at Heart Corporation presenting $500 donation checks to Martha's and Compassion Orphanages" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Orphanage Outreach Check Presentation — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-89.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-89.webp" width="640" height="460" alt="Community leaders in traditional Nigerian attire and coral beads on stage at the Youths at Heart gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Cultural Heritage &amp; Leadership Tribute — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-90.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-90.webp" width="640" height="426" alt="Community leaders and guests displaying a framed recognition award in cultural attire" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Heritage Honorees with Framed Certificate — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-91.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-91.webp" width="453" height="640" alt="Three Youths at Heart leaders standing together wearing ceremonial medallions" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Leaders with Medallions — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-92.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-92.webp" width="467" height="640" alt="Speaker addressing guests enthusiastically on stage at the Youths at Heart event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Keynote Speaker on Stage — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-93.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-93.webp" width="640" height="381" alt="Two hosts in traditional patterned tunic and formal suit leading the evening program" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Gala Co-Hosts Leading the Evening — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-94.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-94.webp" width="481" height="640" alt="Event coordinator addressing guests on the banquet floor during the evening" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Program Host Addressing Guests — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-95.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-95.webp" width="471" height="640" alt="Young vocalist performing live on stage at the Youths at Heart evening showcase" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Live Vocal Performance Showcase — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="faith-arts" data-full="assets/gallery/yah-96.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-96.webp" width="426" height="640" alt="Close-up of a young vocalist performing an expressive musical number at the gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Faith &amp; Arts</span>
+              <strong>Musical Talent Stage Spotlight — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-97.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-97.webp" width="640" height="353" alt="Attendees seated together enjoying the Youths at Heart evening program" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Community Guests at the Banquet — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-98.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-98.webp" width="640" height="450" alt="Two guests smiling warmly at a Youths at Heart community gathering" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Warm Fellowship Among Guests — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-99.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-99.webp" width="640" height="426" alt="Community leader in traditional patterned attire speaking with the event program in hand" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Cultural Leader Sharing Reflections — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-100.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-100.webp" width="640" height="412" alt="Community attendees mingling in traditional and formal attire at the banquet" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Guests in Nigerian &amp; Formal Attire — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-101.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-101.webp" width="640" height="502" alt="Gala host welcoming families, youth, and honorees at the Youths at Heart celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Master of Ceremonies Welcoming Families — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-102.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-102.webp" width="426" height="640" alt="Speaker in red cap and patterned tunic engaging the audience during the celebration" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Celebratory Cultural Remarks — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-103.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-103.webp" width="467" height="640" alt="Speaker addressing guests enthusiastically on stage at the Youths at Heart event" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Keynote Emcee Addressing the Gala — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-104.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-104.webp" width="473" height="640" alt="Three Youths at Heart leaders standing together wearing ceremonial medallions" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Honorees Wearing Ceremonial Medallions — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-105.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-105.webp" width="640" height="426" alt="Group portrait of community leaders and civic guests at the Youths at Heart awards evening" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Distinguished Leaders &amp; Civic Guests — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-106.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-106.webp" width="640" height="452" alt="Young speaker addressing attendees alongside a senior community leader" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Youth Speaker &amp; Community Elder — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-107.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-107.webp" width="640" height="490" alt="Community leaders in traditional caps and coral beads presenting a recognition plaque" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Community Recognition &amp; Cultural Pride — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-108.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-108.webp" width="640" height="426" alt="Community leaders and guests displaying a framed recognition award in cultural attire" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Heritage Honorees Recognition — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="culture" data-full="assets/gallery/yah-109.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-109.webp" width="640" height="426" alt="Community leaders in traditional Nigerian attire and coral beads on stage at the Youths at Heart gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Culture &amp; Heritage</span>
+              <strong>Traditional Royalty &amp; Heritage — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-110.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-110.webp" width="640" height="449" alt="Master of ceremonies addressing guests in formal attire at the Youths at Heart gala" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Evening Program Host &amp; Remarks — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-111.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-111.webp" width="640" height="426" alt="Community leader in traditional maroon attire delivering remarks wearing a ceremonial medallion" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Opening Remarks by Leadership — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-112.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-112.webp" width="640" height="426" alt="Organization leader addressing attendees with program notes at the annual forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Annual Youth Forum Address — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-113.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-113.webp" width="640" height="499" alt="Youths at Heart Corporation presenting $500 donation checks to Martha's and Compassion Orphanages" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Philanthropy Outreach to Orphanages — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="community" data-full="assets/gallery/yah-114.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-114.webp" width="640" height="426" alt="Youths at Heart Corporation presenting a $500 donation check to Compassion Orphanage" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Community Activities</span>
+              <strong>Compassion Orphanage $500 Donation — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-115.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-115.webp" width="640" height="409" alt="Inductees raising their right hands during a formal Youths at Heart induction ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Leadership Induction &amp; Oath Ceremony — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-116.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-116.webp" width="640" height="420" alt="Civic and community leaders taking part in an induction pledge on stage" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Community Pledge &amp; Induction — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-117.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-117.webp" width="640" height="393" alt="Presenter leading inductees through recognition remarks during the ceremony" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Induction Ceremony Remarks — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-118.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-118.webp" width="486" height="640" alt="Speaker smiling while delivering remarks with program notes in hand" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Inspiring Words at the Gala — Moment II</strong>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-category="events" data-full="assets/gallery/yah-119.webp">
+            <div class="gallery-thumb">
+              <img src="assets/gallery/thumbs/yah-119.webp" width="640" height="444" alt="Guest speaker delivering remarks into the microphone at the Youths at Heart forum" loading="lazy" decoding="async">
+            </div>
+            <div class="gallery-caption">
+              <span>Youth Events</span>
+              <strong>Guest Speaker Addressing the Forum — Moment II</strong>
+            </div>
+          </button>
+
+        </div>
+
+        <div class="gallery-pagination" id="gallery-pagination" hidden>
+          <p class="gallery-pagination-note" id="gallery-pagination-note">Showing 24 of 119 photos</p>
+          <div class="gallery-pagination-actions">
+            <button class="btn btn-primary" id="gallery-load-more" type="button">Load 24 More Photos</button>
+            <button class="btn btn-outline" id="gallery-show-all" type="button">Show All 119 Photos</button>
+          </div>
         </div>
 
         <div class="cta-band" style="margin-top: 56px;" data-reveal>
@@ -258,7 +1400,10 @@
     <div class="lightbox-frame">
       <img id="lightbox-img" src="" alt="">
       <div class="lightbox-bar">
-        <p id="lightbox-caption"></p>
+        <div class="lightbox-meta">
+          <p id="lightbox-caption"></p>
+          <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
+        </div>
         <div class="lightbox-controls">
           <button class="lightbox-btn" id="lightbox-prev" type="button" aria-label="Previous photo">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -343,8 +1488,10 @@
           <a href="privacy.html">Privacy Policy</a>
           <a href="terms.html">Terms of Use</a>
           <a href="safeguarding.html">Child Safeguarding</a>
-          <a href="#main">Back to top</a>
         </div>
+      </div>
+      <div class="footer-top-action">
+        <a class="back-to-top-btn" href="#main" data-back-to-top aria-label="Scroll back to top of page">Back to Top</a>
       </div>
     </div>
   </footer>
