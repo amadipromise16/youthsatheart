@@ -2599,7 +2599,7 @@ html.reveal-ready .gallery-card.is-card-pending {
 }
 
 .footer-top-action {
-  padding-top: 26px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -2609,22 +2609,23 @@ html.reveal-ready .gallery-card.is-card-pending {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 32px;
+  padding: 7px 18px;
   border-radius: 999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   background: linear-gradient(180deg, rgba(44, 56, 76, 0.85) 0%, rgba(28, 39, 57, 0.95) 100%);
-  color: rgba(241, 245, 249, 0.96);
+  color: rgba(241, 245, 249, 0.95);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   box-shadow:
-    0 6px 18px rgba(190, 208, 232, 0.28),
-    0 2px 6px rgba(255, 255, 255, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 4px 12px rgba(190, 208, 232, 0.26),
+    0 1px 4px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition:
     transform 0.22s var(--ease-out),
     border-color 0.22s ease,
@@ -2639,9 +2640,9 @@ html.reveal-ready .gallery-card.is-card-pending {
   border-color: rgba(235, 195, 103, 0.65);
   transform: translateY(-2px);
   box-shadow:
-    0 9px 24px rgba(196, 214, 238, 0.38),
-    0 0 14px rgba(235, 195, 103, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    0 6px 16px rgba(196, 214, 238, 0.36),
+    0 0 10px rgba(235, 195, 103, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .back-to-top-btn:active {

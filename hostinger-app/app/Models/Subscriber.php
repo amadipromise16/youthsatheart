@@ -31,23 +31,28 @@ final class Subscriber
         return $row ?: null;
     }
 
-    public static function listAll(?string $status = null, int $limit = 200): array
+    public static function listAll(?string $status = null, int $limit = 200, string $search = '', string $sort = 'desc'): array
     {
         $pdo = Database::connection();
+        $where = [];
+        $params = [];
         if ($status !== null && in_array($status, ['pending', 'subscribed', 'unsubscribed'], true)) {
-            $stmt = $pdo->prepare(
-                'SELECT id, email, status, confirmed_at, unsubscribed_at, created_at FROM newsletter_subscribers WHERE status = :s ORDER BY created_at DESC LIMIT :lim'
-            );
-            $stmt->bindValue(':s', $status);
-            $stmt->bindValue(':lim', $limit, \PDO::PARAM_INT);
-            $stmt->execute();
-            return $stmt->fetchAll();
+            $where[] = 'status = :s';
+            $params[':s'] = $status;
         }
-        $stmt = $pdo->prepare(
-            'SELECT id, email, status, confirmed_at, unsubscribed_at, created_at FROM newsletter_subscribers ORDER BY created_at DESC LIMIT :lim'
-        );
-        $stmt->bindValue(':lim', $limit, \PDO::PARAM_INT);
-        $stmt->execute();
+        $cleanSearch = trim($search);
+        if ($cleanSearch !== '') {
+            $where[] = 'email LIKE :q';
+            $params[':q'] = '%' . $cleanSearch . '%';
+        }
+        $dir = strtolower($sort) === 'asc' ? 'ASC' : 'DESC';
+        $sql = 'SELECT id, email, status, confirmed_at, unsubscribed_at, created_at FROM newsletter_subscribers';
+        if ($where) {
+            $sql .= ' WHERE ' . implode(' AND ', $where);
+        }
+        $sql .= " ORDER BY created_at {$dir}, id {$dir} LIMIT " . max(1, min(500, $limit));
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute($params);
         return $stmt->fetchAll();
     }
 
@@ -76,5 +81,12 @@ final class Subscriber
             : 'UPDATE newsletter_subscribers SET status = :s, confirmed_at = COALESCE(confirmed_at, CURRENT_TIMESTAMP), unsubscribed_at = NULL WHERE id = :id';
         $stmt = Database::connection()->prepare($sql);
         return $stmt->execute([':s' => $status, ':id' => $id]);
+    }
+
+    public static function deleteById(int $id): bool
+    {
+        $stmt = Database::connection()->prepare('DELETE FROM newsletter_subscribers WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        return $stmt->rowCount() > 0;
     }
 }

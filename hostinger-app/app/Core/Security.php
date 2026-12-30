@@ -209,4 +209,74 @@ final class Security
     {
         return trim((string)($input[$field] ?? '')) !== '';
     }
+
+    /**
+     * Validate administrator password strength against security requirements.
+     * @return array{ok:bool, errors:string[]}
+     */
+    public static function validatePasswordStrength(string $password): array
+    {
+        $errors = [];
+        if (strlen($password) < 10) {
+            $errors[] = 'Use at least 10 characters.';
+        }
+        if (strlen($password) > 128) {
+            $errors[] = 'Password must be 128 characters or fewer.';
+        }
+        if (!preg_match('/[A-Z]/', $password)) {
+            $errors[] = 'Include at least one uppercase letter.';
+        }
+        if (!preg_match('/[a-z]/', $password)) {
+            $errors[] = 'Include at least one lowercase letter.';
+        }
+        if (!preg_match('/[0-9]/', $password)) {
+            $errors[] = 'Include at least one number.';
+        }
+        if (!preg_match('/[^A-Za-z0-9]/', $password)) {
+            $errors[] = 'Include at least one special character (e.g. @, #, !, $, %).';
+        }
+        $normalized = strtolower(preg_replace('/\s+/', '', $password) ?? '');
+        $banned = ['youthatheart', 'youthsatheart', 'youthsatheartcorporation', 'password123', 'admin12345', 'qwerty12345'];
+        if (in_array($normalized, $banned, true)) {
+            $errors[] = 'Avoid predictable organization names or common phrases.';
+        }
+        return ['ok' => count($errors) === 0, 'errors' => $errors];
+    }
+
+    /**
+     * Apply strict CORS allowlist headers for public form APIs (e.g. GitHub Pages frontend).
+     * Returns true when the request Origin matches an explicitly configured allowlisted origin.
+     */
+    public static function applyPublicCors(): bool
+    {
+        $origin = rtrim((string)($_SERVER['HTTP_ORIGIN'] ?? ''), '/');
+        if ($origin === '') {
+            return false;
+        }
+        $allowed = (array)config('app.allowed_origins', []);
+        $appOrigin = rtrim((string)config('app.url', ''), '/');
+        if ($appOrigin !== '' && !in_array($appOrigin, $allowed, true)) {
+            $allowed[] = $appOrigin;
+        }
+        if (!in_array($origin, $allowed, true)) {
+            return false;
+        }
+        if (!headers_sent()) {
+            header('Access-Control-Allow-Origin: ' . $origin);
+            header('Vary: Origin');
+            header('Access-Control-Allow-Methods: POST, OPTIONS');
+            header('Access-Control-Allow-Headers: Content-Type, Accept, X-Idempotency-Key, X-CSRF-Token');
+            header('Access-Control-Max-Age: 600');
+        }
+        return true;
+    }
+
+    public static function csvCell(mixed $val): string
+    {
+        $s = (string)($val ?? '');
+        if ($s !== '' && preg_match('/^[=+\-@\t\r]/', $s)) {
+            $s = "'" . $s;
+        }
+        return '"' . str_replace('"', '""', $s) . '"';
+    }
 }

@@ -12,19 +12,33 @@ final class InquiryController
 {
     public static function handle(): void
     {
-        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+        $corsAllowed = Security::applyPublicCors();
+        $method = strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+        if ($method === 'OPTIONS') {
+            http_response_code(204);
+            return;
+        }
+        if ($method !== 'POST') {
             View::json(['ok' => false, 'message' => 'Method not allowed.'], 405);
             return;
         }
 
         $input = self::readInput();
-        $csrf = (string)($input['_csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
-        if (!Security::verifyCsrf($csrf)) {
-            View::json(['ok' => false, 'message' => 'Security session expired. Please refresh the page and try again.'], 403);
-            return;
+        if (!$corsAllowed) {
+            $csrf = (string)($input['_csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
+            if (!Security::verifyCsrf($csrf)) {
+                View::json(['ok' => false, 'message' => 'Security session expired. Please refresh the page and try again.'], 403);
+                return;
+            }
         }
 
-        $type = strtolower(trim((string)($input['inquiry_type'] ?? 'contact')));
+        $rawType = strtolower(trim((string)($input['inquiry_type'] ?? 'contact')));
+        $aliases = [
+            'program-registration' => 'program',
+            'event-inquiry'        => 'event',
+            'donation-inquiry'     => 'donation',
+        ];
+        $type = $aliases[$rawType] ?? $rawType;
         $result = InquiryService::submit($type, $input);
         View::json($result, (int)($result['status'] ?? 200));
     }

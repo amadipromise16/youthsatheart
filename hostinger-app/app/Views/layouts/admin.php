@@ -47,5 +47,6 @@ declare(strict_types=1);
       <?= $content ?>
     </main>
   </div>
+  <script src="<?= e(app_url('assets/js/admin.js')) ?>"></script>
 </body>
 </html>

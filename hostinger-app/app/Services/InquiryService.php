@@ -87,38 +87,41 @@ final class InquiryService
                 'ip_hash'       => Security::hashIp(),
             ]);
 
-            // Notify organization inbox (best-effort; record is already securely persisted in DB)
-            $orgEmail = (string)config('app.org_email', 'info@youthsatheart.org');
+            // Notify organization admin inbox (best-effort; record is already securely persisted in DB)
+            $notifyEmail = (string)config('app.admin_notification_email', (string)config('app.org_email', 'youthatheart@gmail.com'));
+            $dashboardUrl = app_url('admin/inquiries?type=' . urlencode($type));
             $mailLines = [
-                'New website inquiry received (#' . $inquiryId . ')',
+                'A new ' . str_replace('_', ' ', $type) . ' submission was saved on the Youths at Heart Corporation website.',
+                '',
+                'Reference: #' . $inquiryId,
                 'Category: ' . strtoupper($type),
-                'Name: ' . $name,
-                'Email: ' . $email,
+                'Submitted by: ' . $name,
+                'Reply email: ' . $email,
             ];
-            if ($phone !== '') $mailLines[] = 'Phone: ' . $phone;
             if ($org !== '') $mailLines[] = 'Organization: ' . $org;
             $mailLines[] = 'Topic: ' . $subject;
-            foreach ($metadata as $k => $val) {
-                $mailLines[] = ucwords(str_replace('_', ' ', $k)) . ': ' . $val;
-            }
             $mailLines[] = '';
-            $mailLines[] = "Message:\n" . $message;
+            $mailLines[] = 'Review full details securely in the Admin Dashboard:';
+            $mailLines[] = $dashboardUrl;
 
             $notified = MailService::send(
-                $orgEmail,
-                '[' . ucfirst($type) . '] ' . $subject . ' — Youths at Heart',
+                $notifyEmail,
+                '[' . ucfirst($type) . ' #' . $inquiryId . '] ' . $subject . ' — Youths at Heart',
                 implode("\n", $mailLines),
                 null,
-                $email
+                $email,
+                ['event_type' => 'new_' . $type, 'entity_type' => 'inquiries', 'entity_id' => (string)$inquiryId]
             );
 
             Logger::info('Inquiry recorded', ['id' => $inquiryId, 'type' => $type, 'email' => $email, 'notified' => $notified]);
 
             return [
-                'ok'      => true,
-                'status'  => 200,
-                'id'      => $inquiryId,
-                'message' => 'Thank you. Your inquiry has been received by Youths at Heart Corporation (Reference #' . $inquiryId . '). Our team will respond as soon as possible.',
+                'ok'                  => true,
+                'status'              => 200,
+                'id'                  => $inquiryId,
+                'reference'           => '#' . $inquiryId,
+                'notification_status' => $notified ? 'sent' : 'failed',
+                'message'             => 'Thank you. Your inquiry has been securely saved by Youths at Heart Corporation (Reference #' . $inquiryId . '). Our team will respond as soon as possible.',
             ];
         } catch (\Throwable $e) {
             Logger::error('Failed to persist inquiry', ['type' => $type, 'email' => $email]);

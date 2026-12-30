@@ -1,11 +1,17 @@
 # Exclude secrets, runtime logs, local databases, and generated deployment archives
 .env
 .env.*
+!backend/.env.example
 !hostinger-app/.env.example
+backend/.env
+backend/data/
+backend/node_modules/
 hostinger-app/.env
 hostinger-app/storage/logs/*.log
 hostinger-app/storage/cache/*
 *.sqlite
+*.sqlite-shm
+*.sqlite-wal
 *.zip
 .DS_Store
 Thumbs.db

@@ -4,16 +4,40 @@
 
 (() => {
   /*
-   * OPTIONAL FORM BACKEND CONFIGURATION (GitHub Pages is static hosting):
-   * Leave empty ('') to use honest email-draft delivery via info@youthsatheart.org.
-   * When ready to connect an external form processor (e.g., Formspree, Basin, or a
-   * serverless worker), paste your public endpoint URL below. Never put secret keys here.
+   * BACKEND API CONFIGURATION:
+   * - When served from the Node.js backend (local or Railway/VPS) or Hostinger PHP domain,
+   *   same-origin /api/inquiries and /api/newsletter are used automatically.
+   * - When hosted on static GitHub Pages, set `apiBaseUrl` below (or via
+   *   <meta name="yah-api-base" content="https://your-backend.up.railway.app">) to the
+   *   deployed HTTPS backend URL. Never place passwords, API secrets, or database keys here.
    */
+  const metaApiBase =
+    document.querySelector('meta[name="yah-api-base"]')?.getAttribute('content') || '';
   const SITE_CONFIG = {
     organizationEmail: 'info@youthsatheart.org',
-    formEndpoint: '',
-    newsletterEndpoint: '',
+    apiBaseUrl: (window.YAH_API_BASE || metaApiBase || '').replace(/\/+$/, ''),
   };
+
+  function resolveApiEndpoints() {
+    if (SITE_CONFIG.apiBaseUrl) {
+      return {
+        configured: true,
+        inquiries: SITE_CONFIG.apiBaseUrl + '/api/inquiries',
+        newsletter: SITE_CONFIG.apiBaseUrl + '/api/newsletter',
+      };
+    }
+    const host = (window.location.hostname || '').toLowerCase();
+    const proto = window.location.protocol || '';
+    const isStaticGithubPages = host.endsWith('.github.io') || proto === 'file:';
+    if (!isStaticGithubPages && (proto === 'http:' || proto === 'https:')) {
+      return {
+        configured: true,
+        inquiries: '/api/inquiries',
+        newsletter: '/api/newsletter',
+      };
+    }
+    return { configured: false, inquiries: '', newsletter: '' };
+  }
 
   const root = document.documentElement;
   root.classList.add('reveal-ready');
@@ -360,14 +384,51 @@
     });
   });
 
-  /* 7. Accessible Validation & Honest Submission Handling for All Site Forms */
+  /* 7. Accessible Validation & Real Persistent Backend Submission Handling for All Site Forms */
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  function showFormStatus(form, type, htmlMessage) {
+  const FORM_TYPE_MAP = {
+    contact: 'contact',
+    volunteer: 'volunteer',
+    partnership: 'partnership',
+    'program-registration': 'program',
+    'event-inquiry': 'event',
+    'donation-inquiry': 'donation',
+  };
+
+  function createIdempotencyKey() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    return 'yah-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+  }
+
+  function showFormStatus(form, type, message, fallbackMailto) {
     const box = form.querySelector('.form-status');
     if (!box) return;
     box.className = 'form-status is-visible is-' + type;
-    box.innerHTML = htmlMessage;
+    box.textContent = '';
+
+    const p = document.createElement('span');
+    p.textContent = message;
+    box.appendChild(p);
+
+    if (fallbackMailto) {
+      const sep = document.createTextNode(' You can also ');
+      const mailLink = document.createElement('a');
+      mailLink.href = fallbackMailto;
+      mailLink.textContent = 'email ' + SITE_CONFIG.organizationEmail;
+      const sep2 = document.createTextNode(' or call ');
+      const telLink = document.createElement('a');
+      telLink.href = 'tel:+14693640694';
+      telLink.textContent = '469-364-0694';
+      const dot = document.createTextNode('.');
+      box.appendChild(sep);
+      box.appendChild(mailLink);
+      box.appendChild(sep2);
+      box.appendChild(telLink);
+      box.appendChild(dot);
+    }
   }
 
   function clearFieldError(input) {
@@ -417,6 +478,12 @@
       if (field.type === 'email' && val && !emailPattern.test(val)) {
         setFieldError(field, 'Please enter a valid email address.');
         if (!firstInvalid) firstInvalid = field;
+        return;
+      }
+
+      if (field.tagName === 'TEXTAREA' && field.required && val.length < 10) {
+        setFieldError(field, 'Please enter at least 10 characters so our team can assist you.');
+        if (!firstInvalid) firstInvalid = field;
       }
     });
 
@@ -438,12 +505,66 @@
     );
   }
 
+  function collectFormPayload(form, formType) {
+    const payload = {};
+    const fields = form.querySelectorAll('input, select, textarea');
+    fields.forEach((field) => {
+      if (!field.name) return;
+      if (field.type === 'checkbox') {
+        payload[field.name] = field.checked;
+      } else {
+        payload[field.name] = field.value.trim();
+      }
+    });
+    if (formType !== 'newsletter') {
+      payload.inquiry_type = FORM_TYPE_MAP[formType] || formType;
+    }
+    return payload;
+  }
+
+  function buildFallbackMailtoForForm(form, formType, payload) {
+    if (formType === 'newsletter') {
+      return buildMailtoHref('Newsletter Updates Request — Youths at Heart Corporation', [
+        'Hello Youths at Heart Corporation,',
+        '',
+        'Please add my email address to receive program and event announcements:',
+        'Email: ' + (payload.email || ''),
+      ]);
+    }
+    const subjectPrefix = form.dataset.emailSubject || 'Website Inquiry';
+    const topicVal = payload.topic || payload.interest || '';
+    const subject = topicVal
+      ? topicVal + ' — Youths at Heart Corporation'
+      : subjectPrefix + ' — Youths at Heart Corporation';
+    const lines = [];
+    Object.keys(payload).forEach((key) => {
+      if (
+        key === 'website_url' ||
+        key === 'consent' ||
+        key === 'safeguarding_consent' ||
+        key === 'inquiry_type'
+      ) {
+        return;
+      }
+      const val = String(payload[key] || '').trim();
+      if (!val) return;
+      const label = key.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase());
+      lines.push(label + ': ' + val);
+    });
+    return buildMailtoHref(subject, lines);
+  }
+
   document.querySelectorAll('form[data-managed-form]').forEach((form) => {
     let isSubmitting = false;
+    let idempotencyKey = createIdempotencyKey();
 
     form.querySelectorAll('input, select, textarea').forEach((field) => {
-      field.addEventListener('input', () => clearFieldError(field));
-      field.addEventListener('change', () => clearFieldError(field));
+      const onEdit = () => {
+        clearFieldError(field);
+        idempotencyKey = createIdempotencyKey();
+      };
+      field.addEventListener('input', onEdit);
+      field.addEventListener('change', onEdit);
     });
 
     form.addEventListener('submit', async (event) => {
@@ -462,108 +583,110 @@
       }
 
       const formType = form.dataset.managedForm;
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalLabel = submitBtn ? submitBtn.textContent : '';
-      const data = new FormData(form);
-      data.delete('website_url');
+      const payload = collectFormPayload(form, formType);
+      const fallbackMailto = buildFallbackMailtoForForm(form, formType, payload);
+      const endpoints = resolveApiEndpoints();
 
-      const endpoint =
-        formType === 'newsletter' ? SITE_CONFIG.newsletterEndpoint : SITE_CONFIG.formEndpoint;
-
-      /* Real backend submission ONLY if an endpoint has been configured */
-      if (endpoint) {
-        isSubmitting = true;
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending...';
-        }
-        try {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body: data,
-          });
-          if (!response.ok) {
-            throw new Error('HTTP ' + response.status);
-          }
-          form.reset();
-          showFormStatus(
-            form,
-            'success',
-            formType === 'newsletter'
-              ? 'Thank you. Your newsletter subscription request has been received.'
-              : 'Thank you. Your inquiry has been sent to Youths at Heart Corporation.'
-          );
-        } catch (_err) {
-          showFormStatus(
-            form,
-            'error',
-            'We could not submit the form right now. Please email us directly at <a href="mailto:' +
-              SITE_CONFIG.organizationEmail +
-              '">' +
-              SITE_CONFIG.organizationEmail +
-              '</a> or call <a href="tel:+14693640694">469-364-0694</a>.'
-          );
-        } finally {
-          isSubmitting = false;
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalLabel;
-          }
-        }
-        return;
-      }
-
-      /* Honest static-hosting behavior on GitHub Pages when no backend service is connected */
-      if (formType === 'newsletter') {
-        const email = String(data.get('email') || '').trim();
-        const mailtoUrl = buildMailtoHref('Newsletter & Announcements Request — Youths at Heart', [
-          'Hello Youths at Heart Corporation,',
-          '',
-          'Please add my email address to receive organization news, youth program updates, and event announcements:',
-          'Email: ' + email,
-        ]);
+      if (!endpoints.configured) {
         showFormStatus(
           form,
-          'info',
-          'Automated newsletter sign-up is not yet connected to an email service on this static website. To request announcements now, <a href="' +
-            mailtoUrl +
-            '">click here to open a pre-filled email to ' +
-            SITE_CONFIG.organizationEmail +
-            '</a>.'
+          'error',
+          'Online submission is not yet connected to the live backend server on this static page (your message was not saved).',
+          fallbackMailto
         );
         return;
       }
 
-      const subjectPrefix = form.dataset.emailSubject || 'Website Inquiry';
-      const topicVal = data.get('topic') || data.get('subject') || data.get('interest') || '';
-      const subject = topicVal
-        ? topicVal + ' — Youths at Heart Corporation'
-        : subjectPrefix + ' — Youths at Heart Corporation';
+      const endpoint = formType === 'newsletter' ? endpoints.newsletter : endpoints.inquiries;
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn ? submitBtn.textContent : '';
 
-      const bodyLines = [];
-      for (const [key, value] of data.entries()) {
-        if (key === 'consent' || key === 'safeguarding_consent') continue;
-        const cleanVal = String(value).trim();
-        if (!cleanVal) continue;
-        const label = key
-          .replace(/_/g, ' ')
-          .replace(/\b\w/g, (ch) => ch.toUpperCase());
-        bodyLines.push(label + ': ' + cleanVal);
+      isSubmitting = true;
+      form.setAttribute('aria-busy', 'true');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = formType === 'newsletter' ? 'Subscribing...' : 'Sending...';
       }
 
-      const mailtoHref = buildMailtoHref(subject, bodyLines);
-      window.location.href = mailtoHref;
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'X-Idempotency-Key': idempotencyKey,
+          },
+          body: JSON.stringify(payload),
+        });
 
-      showFormStatus(
-        form,
-        'info',
-        'Your email app has been prompted with a pre-filled draft to <strong>' +
-          SITE_CONFIG.organizationEmail +
-          '</strong>. Please press <strong>Send</strong> inside your email app to deliver your message—nothing is stored on this website. If your email app did not open, <a href="' +
-          mailtoHref +
-          '">open the draft here</a> or call <a href="tel:+14693640694">469-364-0694</a>.'
-      );
+        let result = null;
+        try {
+          result = await response.json();
+        } catch (_jsonErr) {
+          result = null;
+        }
+
+        if (response.ok && result && result.ok) {
+          if (!result.already) {
+            form.reset();
+          }
+          idempotencyKey = createIdempotencyKey();
+
+          let msg =
+            result.message ||
+            (formType === 'newsletter'
+              ? 'Thank you. Your newsletter subscription has been saved.'
+              : 'Thank you. Your submission has been saved for staff review.');
+
+          if (result.notification_status === 'failed') {
+            msg +=
+              ' Note: your submission is safely saved in our database, though our email alert service is temporarily unavailable.';
+          }
+
+          showFormStatus(form, 'success', msg);
+          return;
+        }
+
+        if (result && result.errors && typeof result.errors === 'object') {
+          let firstField = null;
+          Object.keys(result.errors).forEach((fieldName) => {
+            const input = form.querySelector('[name="' + fieldName + '"]');
+            if (input) {
+              setFieldError(input, String(result.errors[fieldName]));
+              if (!firstField) firstField = input;
+            }
+          });
+          if (firstField) firstField.focus();
+          showFormStatus(
+            form,
+            'error',
+            result.message || 'Please review the highlighted fields and try again.'
+          );
+          return;
+        }
+
+        showFormStatus(
+          form,
+          'error',
+          (result && result.message) ||
+            'We could not save your submission right now. Please try again in a moment.',
+          fallbackMailto
+        );
+      } catch (_networkErr) {
+        showFormStatus(
+          form,
+          'error',
+          'Unable to reach the submission server right now (your message was not saved). Please check your connection and try again.',
+          fallbackMailto
+        );
+      } finally {
+        isSubmitting = false;
+        form.removeAttribute('aria-busy');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
     });
   });
 

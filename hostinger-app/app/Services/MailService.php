@@ -3,19 +3,27 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Core\Database;
 use App\Core\Logger;
 
 /**
  * Dependency-free Email Delivery Service for Hostinger PHP 8.x.
  * Supports:
- *  - smtp   (SSL 465 or STARTTLS 587 with AUTH LOGIN, e.g. smtp.hostinger.com)
+ *  - smtp   (SSL 465 or STARTTLS 587 with AUTH LOGIN, e.g. smtp.hostinger.com or smtp.gmail.com)
  *  - resend (HTTPS JSON API via cURL)
  *  - log    (safe local/test delivery log in storage/logs/mail.log)
+ *  - none   (explicitly unconfigured)
  */
 final class MailService
 {
-    public static function send(string $toEmail, string $subject, string $textBody, ?string $htmlBody = null, ?string $replyTo = null): bool
-    {
+    public static function send(
+        string $toEmail,
+        string $subject,
+        string $textBody,
+        ?string $htmlBody = null,
+        ?string $replyTo = null,
+        array $meta = []
+    ): bool {
         $driver = strtolower((string)config('mail.driver', 'smtp'));
         $fromAddress = (string)config('mail.from_address', 'no-reply@youthsatheart.org');
         $fromName = (string)config('mail.from_name', 'Youths at Heart Corporation');
@@ -27,15 +35,46 @@ final class MailService
             $replyTo = str_replace(["\r", "\n"], '', trim($replyTo));
         }
 
+        if ($driver === 'none' || $driver === '') {
+            self::recordNotification($meta, $toEmail, $subject, 'unconfigured', 'Mail driver not configured');
+            return false;
+        }
+
+        $ok = false;
         if ($driver === 'log') {
-            return self::writeLogMail($toEmail, $subject, $textBody);
+            $ok = self::writeLogMail($toEmail, $subject, $textBody);
+        } elseif ($driver === 'resend') {
+            $ok = self::sendViaResend($fromAddress, $fromName, $toEmail, $subject, $textBody, $htmlBody, $replyTo);
+        } else {
+            $ok = self::sendViaSmtp($fromAddress, $fromName, $toEmail, $subject, $textBody, $htmlBody, $replyTo);
         }
 
-        if ($driver === 'resend') {
-            return self::sendViaResend($fromAddress, $fromName, $toEmail, $subject, $textBody, $htmlBody, $replyTo);
-        }
+        self::recordNotification($meta, $toEmail, $subject, $ok ? 'sent' : 'failed', $ok ? null : 'Delivery failed via ' . $driver);
+        return $ok;
+    }
 
-        return self::sendViaSmtp($fromAddress, $fromName, $toEmail, $subject, $textBody, $htmlBody, $replyTo);
+    private static function recordNotification(array $meta, string $toEmail, string $subject, string $status, ?string $error): void
+    {
+        try {
+            if (!Database::isConfigured()) {
+                return;
+            }
+            $stmt = Database::connection()->prepare(
+                'INSERT INTO notification_logs (event_type, recipient_email, subject, entity_type, entity_id, status, error_summary)
+                 VALUES (:ev, :to, :sub, :et, :eid, :st, :err)'
+            );
+            $stmt->execute([
+                ':ev'  => substr((string)($meta['event_type'] ?? 'general'), 0, 80),
+                ':to'  => substr($toEmail, 0, 254),
+                ':sub' => substr($subject, 0, 220),
+                ':et'  => isset($meta['entity_type']) ? substr((string)$meta['entity_type'], 0, 80) : null,
+                ':eid' => isset($meta['entity_id']) ? substr((string)$meta['entity_id'], 0, 64) : null,
+                ':st'  => $status,
+                ':err' => $error !== null ? substr($error, 0, 255) : null,
+            ]);
+        } catch (\Throwable $e) {
+            // Never fail caller if migration 002 hasn't run yet
+        }
     }
 
     private static function writeLogMail(string $toEmail, string $subject, string $textBody): bool

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 /** @var ?string $error */
+/** @var ?string $notice */
 /** @var string $csrfToken */
 ?>
 <!DOCTYPE html>
@@ -19,23 +20,33 @@ declare(strict_types=1);
       <img src="<?= e(app_url('assets/images/logo-mark.png')) ?>" alt="Youths at Heart Corporation" width="56" height="49">
       <h1>Administrator Sign In</h1>
       <p>Authorized Youths at Heart Corporation staff only.</p>
+      <?php if (!empty($notice)): ?>
+        <div class="adm-alert ok" role="status"><?= e($notice) ?></div>
+      <?php endif; ?>
       <?php if (!empty($error)): ?>
         <div class="adm-alert err" role="alert"><?= e($error) ?></div>
       <?php endif; ?>
-      <form method="post" action="<?= e(app_url('admin/login')) ?>">
+      <form method="post" action="<?= e(app_url('admin/login')) ?>" data-loading-text="Signing in...">
         <input type="hidden" name="_csrf" value="<?= e($csrfToken) ?>">
         <div class="adm-field" style="margin-bottom:14px;">
-          <label for="adm-email">Email address</label>
-          <input id="adm-email" name="email" type="email" required autocomplete="username">
+          <label for="adm-email">Administrator email</label>
+          <input id="adm-email" name="email" type="email" required autocomplete="username" placeholder="you@example.com">
         </div>
         <div class="adm-field" style="margin-bottom:20px;">
           <label for="adm-pass">Password</label>
-          <input id="adm-pass" name="password" type="password" required autocomplete="current-password">
+          <div class="adm-pw-wrap">
+            <input id="adm-pass" name="password" type="password" required autocomplete="current-password">
+            <button class="adm-pw-toggle" type="button" data-pw-toggle="adm-pass" aria-pressed="false" aria-label="Show or hide password">Show</button>
+          </div>
         </div>
         <button class="adm-btn" type="submit" style="width:100%;justify-content:center;padding:11px;">Sign In</button>
       </form>
-      <p style="margin-top:18px;font-size:0.84rem;"><a href="<?= e(app_url('/')) ?>">&larr; Return to website</a></p>
+      <div class="adm-auth-links">
+        <a href="<?= e(app_url('/')) ?>">&larr; Return to website</a>
+        <a href="<?= e(app_url('admin/forgot-password')) ?>" style="font-weight:700;">Forgot Password?</a>
+      </div>
     </div>
   </div>
+  <script src="<?= e(app_url('assets/js/admin.js')) ?>"></script>
 </body>
 </html>

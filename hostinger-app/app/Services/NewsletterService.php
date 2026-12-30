@@ -159,10 +159,22 @@ final class NewsletterService
 
             Logger::info('Newsletter subscription processed', ['email' => $email, 'double_opt_in' => $doubleOptIn]);
 
+            // Notify administrator inbox (best-effort; never rolls back saved subscriber)
+            $notifyEmail = (string)config('app.admin_notification_email', (string)config('app.org_email', 'youthatheart@gmail.com'));
+            $adminNotified = MailService::send(
+                $notifyEmail,
+                '[Newsletter] New subscriber — Youths at Heart',
+                "A new newsletter subscription was recorded (" . ($doubleOptIn ? 'pending confirmation' : 'subscribed') . ").\n\nEmail: {$email}\nDashboard: " . app_url('admin/subscribers'),
+                null,
+                null,
+                ['event_type' => 'new_subscriber_admin', 'entity_type' => 'subscribers']
+            );
+
             return [
-                'ok'      => true,
-                'status'  => 200,
-                'message' => $doubleOptIn
+                'ok'                  => true,
+                'status'              => 200,
+                'notification_status' => $adminNotified ? 'sent' : 'failed',
+                'message'             => $doubleOptIn
                     ? 'Please check your inbox and click the confirmation link we just sent to complete your subscription.'
                     : 'Thank you. Your email address has been subscribed to Youths at Heart Corporation updates.',
             ];

@@ -286,9 +286,119 @@ a:hover { text-decoration: underline; }
   font-size: 0.9rem;
 }
 
+.adm-pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.adm-pw-wrap input {
+  width: 100%;
+  padding-right: 68px;
+}
+
+.adm-pw-toggle {
+  position: absolute;
+  right: 8px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--adm-navy);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.adm-pw-toggle:hover {
+  background: #e2e8f0;
+}
+
+.adm-pw-meter {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--adm-muted);
+}
+
+.adm-pw-track {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.adm-pw-bar {
+  height: 100%;
+  width: 0;
+  transition: width 0.2s ease, background-color 0.2s ease;
+  background: #dc2626;
+}
+
+.adm-pw-bar[data-tone="fair"] { background: #d97706; }
+.adm-pw-bar[data-tone="strong"] { background: #15803d; }
+
+.adm-pw-rules {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  font-size: 0.78rem;
+  color: var(--adm-muted);
+}
+
+.adm-pw-rules li::before {
+  content: "\2022 ";
+  font-weight: 700;
+}
+
+.adm-pw-rules li.is-met {
+  color: var(--adm-ok);
+  font-weight: 600;
+}
+
+.adm-pw-rules li.is-met::before {
+  content: "\2713 ";
+}
+
+.adm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.adm-toolbar input,
+.adm-toolbar select {
+  padding: 8px 11px;
+  border: 1px solid #c5ceda;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.adm-toolbar input[type="search"] {
+  min-width: 220px;
+  flex: 1;
+}
+
+.adm-auth-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .adm-shell { grid-template-columns: 1fr; }
   .adm-stats { grid-template-columns: repeat(2, 1fr); }
   .adm-form-grid { grid-template-columns: 1fr; }
   .adm-main { padding: 20px; }
+  .adm-pw-rules { grid-template-columns: 1fr; }
 }
