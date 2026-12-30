@@ -1194,41 +1194,30 @@ $galleryItems = [
     ],
 ];
 
-$counts = ['all' => count($galleryItems), 'community' => 0, 'culture' => 0, 'faith-arts' => 0, 'events' => 0];
-foreach ($galleryItems as $item) {
-    $cat = $item['category'];
-    if (isset($counts[$cat])) {
-        $counts[$cat]++;
-    }
-}
 ?>
-<section class="page-hero">
+<section class="page-hero gallery-hero">
   <div class="wrap">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">Gallery</span></nav>
     <div class="page-hero-inner" data-reveal="fade">
       <div class="eyebrow">Community gallery</div>
       <h1>Scenes of heritage, fellowship, and creativity.</h1>
-      <p>Select any image to view it larger using mouse, touch, or keyboard controls, or filter by theme below.</p>
+      <p>Select any photograph below to view it full size using mouse, touch, or keyboard navigation. Historical event photography is also linked from our verified archive.</p>
     </div>
   </div>
 </section>
 
-<section class="section section-white">
+<section class="section gallery-section">
   <div class="wrap">
-    <div class="notice-box" data-reveal>
+    <div class="notice-box gallery-notice" data-reveal>
       <strong>Photography &amp; Child Privacy Notice</strong>
-      <p>This gallery showcases photographs from Youths at Heart Corporation community gatherings, cultural showcases, youth award dinners, orphanage outreach, and leadership forums in Dallas–Fort Worth. Additional historical event photographs are also available in our verified archive linked below. Written parent or guardian consent is required before publishing identifiable photos of minors, in accordance with our <a href="safeguarding" style="text-decoration:underline;">Child Safeguarding</a> standards.</p>
+      <p>This gallery showcases photographs from Youths at Heart Corporation community gatherings, cultural showcases, youth award dinners, orphanage outreach, and leadership forums in Dallas–Fort Worth. Additional historical event photographs are also available in our verified archive linked below. Written parent or guardian consent is required before publishing identifiable photos of minors, in accordance with our <a href="safeguarding">Child Safeguarding</a> standards.</p>
     </div>
 
     <div class="gallery-toolbar" data-reveal="fade">
-      <div class="filter-bar" role="toolbar" aria-label="Filter gallery photos">
-        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos <span class="filter-count"><?= $counts['all'] ?></span></button>
-        <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community Activities <span class="filter-count"><?= $counts['community'] ?></span></button>
-        <button class="filter-btn" type="button" data-filter="culture" aria-pressed="false">Culture &amp; Heritage <span class="filter-count"><?= $counts['culture'] ?></span></button>
-        <button class="filter-btn" type="button" data-filter="faith-arts" aria-pressed="false">Faith &amp; Arts <span class="filter-count"><?= $counts['faith-arts'] ?></span></button>
-        <button class="filter-btn" type="button" data-filter="events" aria-pressed="false">Youth Events <span class="filter-count"><?= $counts['events'] ?></span></button>
+      <div class="filter-bar" role="toolbar" aria-label="Gallery view">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos</button>
       </div>
-      <p class="gallery-status" id="gallery-status" aria-live="polite">Showing <?= min(24, $counts['all']) ?> of <?= $counts['all'] ?> photos</p>
+      <p class="gallery-hint">Select any photograph to open the full-screen viewer</p>
     </div>
 
     <div class="gallery-grid">
@@ -1238,7 +1227,7 @@ foreach ($galleryItems as $item) {
       ?>
       <button class="gallery-card" type="button" data-category="<?= htmlspecialchars($photo['category'], ENT_QUOTES, 'UTF-8') ?>" data-full="<?= htmlspecialchars($photo['full'], ENT_QUOTES, 'UTF-8') ?>"<?= $revealAttrs ?>>
         <div class="gallery-thumb">
-          <img src="<?= htmlspecialchars($photo['thumb'], ENT_QUOTES, 'UTF-8') ?>"<?php if (!empty($photo['srcset'])): ?> srcset="<?= htmlspecialchars($photo['srcset'], ENT_QUOTES, 'UTF-8') ?>" sizes="(max-width:768px) 100vw, 33vw"<?php endif; ?> alt="<?= htmlspecialchars($photo['alt'], ENT_QUOTES, 'UTF-8') ?>" width="<?= (int)$photo['width'] ?>" height="<?= (int)$photo['height'] ?>" loading="<?= $loading ?>" decoding="async">
+          <img src="<?= htmlspecialchars($photo['thumb'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($photo['alt'], ENT_QUOTES, 'UTF-8') ?>" width="<?= (int)$photo['width'] ?>" height="<?= (int)$photo['height'] ?>" loading="<?= $loading ?>" decoding="async">
         </div>
         <div class="gallery-caption">
           <span><?= htmlspecialchars($photo['label'], ENT_QUOTES, 'UTF-8') ?></span>
@@ -1246,14 +1235,6 @@ foreach ($galleryItems as $item) {
         </div>
       </button>
       <?php endforeach; ?>
-    </div>
-
-    <div class="gallery-pagination" id="gallery-pagination" hidden>
-      <p class="gallery-pagination-note" id="gallery-pagination-note">Showing <?= min(24, $counts['all']) ?> of <?= $counts['all'] ?> photos</p>
-      <div class="gallery-pagination-actions">
-        <button class="btn btn-primary" id="gallery-load-more" type="button">Load 24 More Photos</button>
-        <button class="btn btn-outline" id="gallery-show-all" type="button">Show All <?= $counts['all'] ?> Photos</button>
-      </div>
     </div>
 
     <div class="cta-band" style="margin-top:52px;" data-reveal>
@@ -1272,16 +1253,20 @@ foreach ($galleryItems as $item) {
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" aria-hidden="true">
   <div class="lightbox-frame">
-    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-top">
+      <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
+      <button class="lightbox-btn" id="lightbox-close" type="button" aria-label="Close photo viewer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="">
+    </div>
     <div class="lightbox-bar">
       <div class="lightbox-meta">
         <p id="lightbox-caption"></p>
-        <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
       </div>
       <div class="lightbox-controls">
         <button class="lightbox-btn" id="lightbox-prev" type="button" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button class="lightbox-btn" id="lightbox-next" type="button" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
-        <button class="lightbox-btn" id="lightbox-close" type="button" aria-label="Close photo viewer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
     </div>
   </div>

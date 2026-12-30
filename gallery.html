@@ -140,7 +140,7 @@
   </aside>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero gallery-hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
@@ -150,27 +150,23 @@
         <div class="page-hero-inner" data-reveal="fade">
           <div class="eyebrow">Community gallery</div>
           <h1>Scenes of joy, heritage, and purpose.</h1>
-          <p>Select any image to view it larger with keyboard or touch navigation, or filter by theme below. Historical event photography is also linked from our verified archive.</p>
+          <p>Select any photograph below to view it full size using mouse, touch, or keyboard navigation. Historical event photography is also linked from our verified archive.</p>
         </div>
       </div>
     </section>
 
-    <section class="section section-white">
+    <section class="section gallery-section">
       <div class="wrap">
-        <div class="notice-box" data-reveal>
+        <div class="notice-box gallery-notice" data-reveal>
           <strong>Photography &amp; Child Privacy Notice</strong>
-          <p>This gallery showcases photographs from Youths at Heart Corporation community gatherings, cultural showcases, youth award dinners, orphanage outreach, and leadership forums in Dallas–Fort Worth. Additional historical event photographs are also available in our verified archive linked below. Before publishing identifiable photographs or videos of minors, written parent or legal guardian permission is required in line with our <a href="safeguarding.html" style="text-decoration: underline;">Child Safeguarding</a> standards.</p>
+          <p>This gallery showcases photographs from Youths at Heart Corporation community gatherings, cultural showcases, youth award dinners, orphanage outreach, and leadership forums in Dallas–Fort Worth. Additional historical event photographs are also available in our verified archive linked below. Before publishing identifiable photographs or videos of minors, written parent or legal guardian permission is required in line with our <a href="safeguarding.html">Child Safeguarding</a> standards.</p>
         </div>
 
         <div class="gallery-toolbar" data-reveal="fade">
-          <div class="filter-bar" role="toolbar" aria-label="Filter gallery photos">
-            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos <span class="filter-count">119</span></button>
-            <button class="filter-btn" type="button" data-filter="community" aria-pressed="false">Community Activities <span class="filter-count">30</span></button>
-            <button class="filter-btn" type="button" data-filter="culture" aria-pressed="false">Culture &amp; Heritage <span class="filter-count">29</span></button>
-            <button class="filter-btn" type="button" data-filter="faith-arts" aria-pressed="false">Faith &amp; Arts <span class="filter-count">8</span></button>
-            <button class="filter-btn" type="button" data-filter="events" aria-pressed="false">Youth Events <span class="filter-count">52</span></button>
+          <div class="filter-bar" role="toolbar" aria-label="Gallery view">
+            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Photos</button>
           </div>
-          <p class="gallery-status" id="gallery-status" aria-live="polite">Showing 24 of 119 photos</p>
+          <p class="gallery-hint">Select any photograph to open the full-screen viewer</p>
         </div>
 
         <!--
@@ -1372,14 +1368,6 @@
 
         </div>
 
-        <div class="gallery-pagination" id="gallery-pagination" hidden>
-          <p class="gallery-pagination-note" id="gallery-pagination-note">Showing 24 of 119 photos</p>
-          <div class="gallery-pagination-actions">
-            <button class="btn btn-primary" id="gallery-load-more" type="button">Load 24 More Photos</button>
-            <button class="btn btn-outline" id="gallery-show-all" type="button">Show All 119 Photos</button>
-          </div>
-        </div>
-
         <div class="cta-band" style="margin-top: 56px;" data-reveal>
           <div>
             <div class="eyebrow">Verified historical archive</div>
@@ -1395,14 +1383,23 @@
     </section>
   </main>
 
-  <!-- Keyboard-Accessible Lightbox -->
+  <!-- Keyboard- and Touch-Accessible Cinema Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" aria-hidden="true">
     <div class="lightbox-frame">
-      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-top">
+        <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
+        <button class="lightbox-btn" id="lightbox-close" type="button" aria-label="Close photo viewer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="">
+      </div>
       <div class="lightbox-bar">
         <div class="lightbox-meta">
           <p id="lightbox-caption"></p>
-          <span class="lightbox-counter" id="lightbox-counter" aria-live="polite"></span>
         </div>
         <div class="lightbox-controls">
           <button class="lightbox-btn" id="lightbox-prev" type="button" aria-label="Previous photo">
@@ -1413,11 +1410,6 @@
           <button class="lightbox-btn" id="lightbox-next" type="button" aria-label="Next photo">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 18l6-6-6-6"/>
-            </svg>
-          </button>
-          <button class="lightbox-btn" id="lightbox-close" type="button" aria-label="Close photo viewer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M18 6L6 18M6 6l12 12"/>
             </svg>
           </button>
         </div>

@@ -121,115 +121,74 @@
     }
   }
 
-  /* 5. Gallery Category Filter, Pagination & Keyboard/Touch-Accessible Lightbox */
+  /* 5. Gallery Filter, Gentle Viewport Entrance & Accessible Cinema Lightbox */
   const filterBtns = document.querySelectorAll('.filter-btn');
   const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
-  const galleryStatus = document.getElementById('gallery-status');
-  const paginationWrap = document.getElementById('gallery-pagination');
-  const paginationNote = document.getElementById('gallery-pagination-note');
-  const loadMoreBtn = document.getElementById('gallery-load-more');
-  const showAllBtn = document.getElementById('gallery-show-all');
 
   if (galleryCards.length > 0) {
-    const PAGE_SIZE = 24;
     let activeCategory = 'all';
-    let visibleLimit = PAGE_SIZE;
 
-    function getMatchingCards() {
-      return galleryCards.filter(
-        (card) => activeCategory === 'all' || card.dataset.category === activeCategory
+    /* Gentle one-time fade-in for below-the-fold cards (respects reduced motion) */
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+      const cardObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-card-pending');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: '0px 0px 40px 0px' }
       );
+
+      galleryCards.forEach((card, index) => {
+        if (index < 6) return;
+        const rect = card.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 1.05) {
+          card.classList.add('is-card-pending');
+          cardObserver.observe(card);
+        }
+      });
     }
 
-    function applyGalleryView() {
-      const matching = getMatchingCards();
-      const totalMatching = matching.length;
-      const shownCount = Math.min(visibleLimit, totalMatching);
-      const matchingSet = new Set(matching);
-
-      let indexInCategory = 0;
+    function applyGalleryFilter() {
       galleryCards.forEach((card) => {
-        const matches = matchingSet.has(card);
+        const matches = activeCategory === 'all' || card.dataset.category === activeCategory;
         card.classList.toggle('is-hidden', !matches);
-        if (!matches) {
-          card.classList.remove('is-paginated-hidden');
-          return;
-        }
-        const withinLimit = indexInCategory < shownCount;
-        card.classList.toggle('is-paginated-hidden', !withinLimit);
-        if (withinLimit) {
+        if (matches) {
           card.classList.add('is-visible');
+          card.classList.remove('is-card-pending');
         }
-        indexInCategory += 1;
       });
-
-      if (galleryStatus) {
-        galleryStatus.textContent =
-          'Showing ' + shownCount + ' of ' + totalMatching + ' photos';
-      }
-
-      if (paginationWrap) {
-        const remaining = totalMatching - shownCount;
-        paginationWrap.hidden = remaining <= 0;
-        if (remaining > 0) {
-          if (paginationNote) {
-            paginationNote.textContent =
-              'Showing ' + shownCount + ' of ' + totalMatching + ' photos';
-          }
-          if (loadMoreBtn) {
-            const nextBatch = Math.min(PAGE_SIZE, remaining);
-            loadMoreBtn.textContent =
-              remaining <= PAGE_SIZE
-                ? 'Load Remaining ' + remaining + ' Photos'
-                : 'Load ' + nextBatch + ' More Photos';
-          }
-          if (showAllBtn) {
-            showAllBtn.textContent = 'Show All ' + totalMatching + ' Photos';
-          }
-        }
-      }
     }
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeCategory = btn.dataset.filter || 'all';
-        visibleLimit = PAGE_SIZE;
         filterBtns.forEach((item) => {
           const active = item === btn;
           item.classList.toggle('is-active', active);
           item.setAttribute('aria-pressed', String(active));
         });
-        applyGalleryView();
+        applyGalleryFilter();
       });
     });
 
-    if (loadMoreBtn) {
-      loadMoreBtn.addEventListener('click', () => {
-        visibleLimit += PAGE_SIZE;
-        applyGalleryView();
-      });
-    }
-
-    if (showAllBtn) {
-      showAllBtn.addEventListener('click', () => {
-        visibleLimit = galleryCards.length;
-        applyGalleryView();
-      });
-    }
-
-    applyGalleryView();
-
     const lightbox = document.getElementById('lightbox');
     if (lightbox) {
+      const lbFrame = lightbox.querySelector('.lightbox-frame');
       const lbImg = document.getElementById('lightbox-img');
       const lbCaption = document.getElementById('lightbox-caption');
       const lbCounter = document.getElementById('lightbox-counter');
       const lbPrev = document.getElementById('lightbox-prev');
       const lbNext = document.getElementById('lightbox-next');
       const lbClose = document.getElementById('lightbox-close');
+      const focusables = [lbClose, lbPrev, lbNext].filter(Boolean);
       let currentIndex = 0;
       let lastTrigger = null;
       let touchStartX = null;
+      let touchStartY = null;
 
       function getLightboxCards() {
         return galleryCards.filter((card) => !card.classList.contains('is-hidden'));
@@ -258,6 +217,8 @@
         const img = card.querySelector('img');
         const title = card.querySelector('strong');
         const cat = card.querySelector('.gallery-caption span');
+        const wasOpen = lightbox.classList.contains('is-open');
+
         if (lbImg && img) {
           lbImg.src = getFullSrc(card);
           lbImg.alt = img.getAttribute('alt') || '';
@@ -268,12 +229,15 @@
         if (lbCounter) {
           const catText = cat ? ' \u00b7 ' + cat.textContent : '';
           lbCounter.textContent =
-            'Photo ' + (currentIndex + 1) + ' of ' + list.length + catText;
+            (currentIndex + 1) + ' of ' + list.length + catText;
         }
+
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
         document.body.classList.add('lightbox-open');
-        if (lbClose) lbClose.focus();
+        if (!wasOpen && lbClose) {
+          requestAnimationFrame(() => lbClose.focus());
+        }
 
         if (list.length > 1) {
           preloadCard(list[(currentIndex + 1) % list.length]);
@@ -282,11 +246,12 @@
       }
 
       function closeLightbox() {
+        if (!lightbox.classList.contains('is-open')) return;
         lightbox.classList.remove('is-open');
         lightbox.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('lightbox-open');
-        if (lastTrigger && !lastTrigger.classList.contains('is-paginated-hidden')) {
-          lastTrigger.focus();
+        if (lastTrigger && !lastTrigger.classList.contains('is-hidden')) {
+          lastTrigger.focus({ preventScroll: true });
         }
       }
 
@@ -304,7 +269,9 @@
       if (lbClose) lbClose.addEventListener('click', closeLightbox);
 
       lightbox.addEventListener('click', (event) => {
-        if (event.target === lightbox) closeLightbox();
+        if (event.target === lightbox || (lbFrame && !lbFrame.contains(event.target))) {
+          closeLightbox();
+        }
       });
 
       lightbox.addEventListener(
@@ -312,6 +279,7 @@
         (event) => {
           if (event.touches && event.touches.length === 1) {
             touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
           }
         },
         { passive: true }
@@ -324,8 +292,10 @@
             return;
           }
           const deltaX = event.changedTouches[0].clientX - touchStartX;
+          const deltaY = event.changedTouches[0].clientY - (touchStartY || 0);
           touchStartX = null;
-          if (Math.abs(deltaX) > 45) {
+          touchStartY = null;
+          if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
             showLightboxAt(deltaX < 0 ? currentIndex + 1 : currentIndex - 1);
           }
         },
@@ -334,9 +304,32 @@
 
       document.addEventListener('keydown', (event) => {
         if (!lightbox.classList.contains('is-open')) return;
-        if (event.key === 'Escape') closeLightbox();
-        if (event.key === 'ArrowLeft') showLightboxAt(currentIndex - 1);
-        if (event.key === 'ArrowRight') showLightboxAt(currentIndex + 1);
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeLightbox();
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showLightboxAt(currentIndex - 1);
+        } else if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showLightboxAt(currentIndex + 1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          showLightboxAt(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          showLightboxAt(getLightboxCards().length - 1);
+        } else if (event.key === 'Tab' && focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
       });
     }
   }
